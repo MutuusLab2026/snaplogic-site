@@ -1242,3 +1242,4 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .rg-cap strong { font: 800 17px/1.25 Manrope, 'Noto Sans KR', sans-serif; color: #0f1a24; }
 .rg-cap span { font: 400 14px/1.4 Inter, 'Noto Sans KR', sans-serif; color: #5b6e7f; }
 @media (prefers-reduced-motion: reduce) { .rg-card { transition: none; } }
+.rg-head { margin-bottom: 40px; }   /* between the section's name block and its first row */

@@ -133,9 +133,8 @@ const i18n = {
     stats_note: "*2026년 ○월 기준, 동급 E/E 설계 툴 3종의 사용자 1인당 연간 라이선스 공개 가격 평균과 비교",
 
     // Gallery
-    gallery_label: "PRODUCT GALLERY",
-    gallery_title: "VegaFencer 제품 화면",
-    gallery_desc: "실제 제품의 주요 화면을 살펴보세요. 클릭하면 확대됩니다.",
+    gallery_tagline: "열 개의 모듈을 실제 화면으로 확인합니다.",
+    gallery_desc: "하네스 설계 전 과정의 화면입니다. 화면을 누르면 크게 볼 수 있습니다.",
     gallery_prev: "이전 화면", gallery_next: "다음 화면",
 
     // Integrations
@@ -381,9 +380,8 @@ const i18n = {
     stats_note: "*Compared with the average published annual per-seat price of three comparable E/E design tools, as of ○ 2026.",
 
     // Gallery
-    gallery_label: "PRODUCT GALLERY",
-    gallery_title: "VegaFencer product screens",
-    gallery_desc: "Explore the key screens of the actual product. Click to enlarge.",
+    gallery_tagline: "See all ten modules on their actual screens.",
+    gallery_desc: "Screens from the entire harness design process. Click a screen to enlarge it.",
     gallery_prev: "Previous screens", gallery_next: "Next screens",
 
     // Integrations
@@ -629,9 +627,8 @@ const i18n = {
     stats_note: "*以 2026 年 ○ 月为准，与 3 款同类 E/E 设计工具的每用户年度许可公开价格平均值相比。",
 
     // Gallery
-    gallery_label: "产品展示",
-    gallery_title: "VegaFencer 产品界面",
-    gallery_desc: "浏览实际产品的主要界面。点击可放大。",
+    gallery_tagline: "通过真实界面了解全部十个模块。",
+    gallery_desc: "涵盖线束设计全过程的界面。点击界面即可放大查看。",
     gallery_prev: "上一组界面", gallery_next: "下一组界面",
 
     // Integrations
@@ -878,9 +875,8 @@ const i18n = {
     stats_note: "*2026年○月時点、同等クラスの E/E 設計ツール3製品の1ユーザーあたり年間ライセンス公開価格の平均と比較。",
 
     // Gallery
-    gallery_label: "製品ギャラリー",
-    gallery_title: "VegaFencer 製品画面",
-    gallery_desc: "実際の製品の主要画面をご覧ください。クリックで拡大します。",
+    gallery_tagline: "10個のモジュールを、実際の画面でご確認いただけます。",
+    gallery_desc: "ハーネス設計の全工程の画面です。画面をクリックすると拡大して表示します。",
     gallery_prev: "前の画面", gallery_next: "次の画面",
 
     // Integrations
