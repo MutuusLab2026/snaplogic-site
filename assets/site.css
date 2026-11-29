@@ -1325,8 +1325,11 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
    the message box takes what is left, and the two rows of contact fields spread out over it. */
 .ctf-step[data-step="3"] > label:first-of-type { flex: 1 1 auto; display: flex; flex-direction: column; }
 .ctf-step[data-step="3"] textarea { flex: 1 1 auto; }
-.ctf-step[data-step="2"] .two { flex: 1 1 auto; }
-.ctf-step[data-step="2"] .two > label { align-content: start; }
+/* step 2: the title, the two rows of fields, the hint and the buttons are spread over the step's height with the same air between
+   each (the title's margin box ends at its text, the buttons have no top padding of their own here) */
+.ctf-step[data-step="2"] { justify-content: space-between; }
+.ctf-step[data-step="2"] h3 { margin-bottom: -4.6px; }
+.ctf-step[data-step="2"] .ctf-nav { margin-top: 0; padding-top: 0; }
 .ctf-hint { margin: 0; display: flex; align-items: flex-start; gap: 8px; font: 400 14px/1.5 Inter, 'Noto Sans KR', sans-serif; color: #5b6e7f; }   /* the business-email rule, said before it is broken (the red error takes this place when it is) */
 .ctf-hint svg { flex: none; width: 16px; height: 16px; margin-top: 3px; color: #1765cc; }
 .ctf-hint.hidden { display: none; }
