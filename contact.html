@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <link rel="stylesheet" href="assets/tailwind.css?v=1bccac08">
-<link rel="stylesheet" href="assets/site.css?v=e19dd1d5">
+<link rel="stylesheet" href="assets/site.css?v=821418df">
 <link rel="stylesheet" href="assets/engineering.css?v=42cde1b4">
 </head>
 <body class="bg-surface antialiased" data-page="contact">
@@ -53,28 +53,48 @@
     </header>
     <div class="contact-grid">
       <div class="contact-card">
-        <form class="contact-form" id="contactPageForm" method="post" novalidate>
+        <form class="contact-form ctf" id="contactPageForm" method="post" novalidate>
           <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label><span data-i18n="ct_type">문의 종류</span>
-            <select name="type" required>
-              <option value="purchase" data-i18n="ct_type_purchase">구매 상담</option>
-              <option value="support" data-i18n="ct_type_support">기술 지원</option>
-              <option value="partnership" data-i18n="ct_type_partner">협력 제안</option>
-              <option value="other" data-i18n="ct_type_other">기타</option>
-            </select>
-          </label>
-          <div class="two">
-            <label><span data-i18n="contact_name">이름</span><input type="text" name="name" autocomplete="name" required></label>
-            <label><span data-i18n="contact_company">회사명</span><input type="text" name="company" autocomplete="organization"></label>
+          <!-- Three steps (site.js initContactPage): type -> contact -> message. The steps sit in one grid cell, so the card keeps the
+               height of the tallest one; only .is-current shows. The next button checks its own step before moving on. -->
+          <ol class="ctf-prog" data-i18n-aria="ct_prog" aria-label="진행 단계">
+            <li class="is-on" aria-current="step"><i></i><span data-i18n="ct_p1">문의 종류</span></li>
+            <li><i></i><span data-i18n="ct_p2">연락처</span></li>
+            <li><i></i><span data-i18n="ct_p3">문의 내용</span></li>
+          </ol>
+          <div class="ctf-stage">
+            <section class="ctf-step is-current" data-step="1">
+              <h3 id="ctfQ1" tabindex="-1" data-i18n="ct_q1">어떤 문의인가요?</h3>
+              <div class="ctf-chips" role="radiogroup" aria-labelledby="ctfQ1">
+                <label class="ctf-chip"><input class="sr-only" type="radio" name="type" value="purchase" checked required><strong data-i18n="ct_type_purchase">구매 상담</strong><span data-i18n="ct_td_purchase">구성과 도입 조건 상담</span></label>
+                <label class="ctf-chip"><input class="sr-only" type="radio" name="type" value="support" required><strong data-i18n="ct_type_support">기술 지원</strong><span data-i18n="ct_td_support">사용 중 문제와 설정 문의</span></label>
+                <label class="ctf-chip"><input class="sr-only" type="radio" name="type" value="partnership" required><strong data-i18n="ct_type_partner">협력 제안</strong><span data-i18n="ct_td_partner">제휴와 연동 협력</span></label>
+                <label class="ctf-chip"><input class="sr-only" type="radio" name="type" value="other" required><strong data-i18n="ct_type_other">기타</strong><span data-i18n="ct_td_other">그 밖의 문의</span></label>
+              </div>
+              <div class="ctf-nav"><span></span><button class="btn btn-primary" type="button" data-ctf="next" data-i18n="ct_btn_next">다음</button></div>
+            </section>
+            <section class="ctf-step" data-step="2" aria-hidden="true" inert>
+              <h3 tabindex="-1" data-i18n="ct_q2">연락받으실 곳을 알려 주세요</h3>
+              <div class="two">
+                <label><span><span data-i18n="contact_name">이름</span> <b class="rq" aria-hidden="true">*</b></span><input type="text" name="name" autocomplete="name" required></label>
+                <label><span><span data-i18n="contact_company">회사명</span> <em class="op" data-i18n="ct_optional">(선택)</em></span><input type="text" name="company" autocomplete="organization"></label>
+              </div>
+              <div class="two">
+                <label><span><span data-i18n="contact_email">이메일</span> <b class="rq" aria-hidden="true">*</b></span><input type="email" name="email" autocomplete="email" required></label>
+                <label><span><span data-i18n="ct_phone_n">전화번호</span> <em class="op" data-i18n="ct_optional">(선택)</em></span><input type="tel" name="phone" autocomplete="tel"></label>
+              </div>
+              <p class="hidden text-sm text-red-500 font-body" id="contactStepError" role="alert"></p>
+              <div class="ctf-nav"><button class="btn ctf-ghost" type="button" data-ctf="prev" data-i18n="ct_btn_prev">이전</button><button class="btn btn-primary" type="button" data-ctf="next" data-i18n="ct_btn_next">다음</button></div>
+            </section>
+            <section class="ctf-step" data-step="3" aria-hidden="true" inert>
+              <h3 tabindex="-1" data-i18n="ct_q3">문의 내용을 남겨 주세요</h3>
+              <label><span><span data-i18n="contact_message">문의 내용</span> <b class="rq" aria-hidden="true">*</b></span><textarea name="message" rows="3" required></textarea></label>
+              <label class="consent"><input type="checkbox" name="consent" required><span><b data-i18n="consent_label">개인정보 수집·이용에 동의합니다. (필수)</b><a class="consent-more" href="privacy" target="_blank" rel="noopener" data-i18n="consent_more">안내 보기</a></span></label>
+              <p class="hidden text-sm text-red-500 font-body" id="contactPageError" role="alert"></p>
+              <div class="ctf-nav"><button class="btn ctf-ghost" type="button" data-ctf="prev" data-i18n="ct_btn_prev">이전</button><button class="btn btn-primary" type="submit" data-i18n="ct_send">보내기</button></div>
+            </section>
           </div>
-          <div class="two">
-            <label><span data-i18n="contact_email">이메일</span><input type="email" name="email" autocomplete="email" required></label>
-            <label><span data-i18n="ct_phone">전화번호 (선택)</span><input type="tel" name="phone" autocomplete="tel"></label>
-          </div>
-          <label><span data-i18n="contact_message">문의 내용</span><textarea name="message" rows="6" required></textarea></label>
-          <label class="consent"><input type="checkbox" name="consent" required><span><b data-i18n="consent_label">개인정보 수집·이용에 동의합니다. (필수)</b><a class="consent-more" href="privacy" target="_blank" rel="noopener" data-i18n="consent_more">안내 보기</a></span></label>
-          <p class="hidden text-sm text-red-500 font-body" id="contactPageError" role="alert"></p>
-          <button class="btn btn-primary" type="submit" data-i18n="ct_send">보내기</button>
+          <p class="ctf-note" data-i18n="ct_required">* 표시는 필수 입력 항목입니다.</p>
         </form>
         <p class="hidden font-body text-secondary" id="contactPageSuccess" role="status" data-i18n="contact_success">감사합니다! 곧 답변드리겠습니다.</p>
       </div>
@@ -108,8 +128,8 @@
 
 <script src="assets/footer.js?v=808408e2"></script>
 
-<script src="assets/i18n.js?v=d375e5d2"></script>
-<script src="assets/site.js?v=17b27a2f"></script>
+<script src="assets/i18n.js?v=2f859d42"></script>
+<script src="assets/site.js?v=b93f84f7"></script>
 <script src="assets/engineering.js?v=e3dfa836"></script>
 </body>
 </html>

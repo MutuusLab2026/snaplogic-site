@@ -927,16 +927,77 @@ const Controller = {
     requestAnimationFrame(() => win.querySelector('.ai-seg').classList.add('ready'));   // no slide on first placement
   },
 
-  /* Contact page — inquiry form with a type (purchase / support / partnership / other) */
+  /* Contact page — inquiry form with a type (purchase / support / partnership / other), in three steps: type -> contact ->
+     message. Only the current step shows (CSS .ctf-step.is-current); "Next" checks that step's own fields first (and, on the
+     contact step, that the address is a business one), because wireForm checks the whole form only at the end and could not
+     point at a field in a hidden step. Enter on an earlier step means "Next", never "Send". */
   initContactPage() {
     const form = document.getElementById('contactPageForm');
     if (!form) return;
+    const steps = Array.from(form.querySelectorAll('.ctf-step'));
+    if (steps.length) {
+      const prog = Array.from(form.querySelectorAll('.ctf-prog li'));
+      const stepError = document.getElementById('contactStepError');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const text = (key, fallback) => { const t = i18n[savedLang()] || i18n.ko; return t[key] || fallback; };
+      let cur = 0;
+      const show = (n, moveFocus) => {
+        cur = n;
+        steps.forEach((s, k) => {
+          const on = k === n;
+          s.classList.toggle('is-current', on);
+          s.inert = !on;
+          s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        });
+        prog.forEach((p, k) => {
+          p.classList.toggle('is-done', k < n);
+          p.classList.toggle('is-on', k === n);
+          if (k === n) p.setAttribute('aria-current', 'step'); else p.removeAttribute('aria-current');
+        });
+        if (moveFocus) steps[n].querySelector('h3').focus({ preventScroll: calm });
+      };
+      const stepOk = (n) => {
+        if (stepError) { stepError.classList.add('hidden'); stepError.style.display = ''; }
+        for (const el of steps[n].querySelectorAll('input, select, textarea')) {
+          if (!el.checkValidity()) { el.reportValidity(); return false; }
+        }
+        if (n === 1 && stepError && !isBusinessEmail(form.elements.email.value)) {
+          stepError.textContent = text('cta_business_only', 'Please enter a business email.');
+          stepError.classList.remove('hidden');
+          stepError.style.display = 'block';
+          form.elements.email.focus();
+          return false;
+        }
+        return true;
+      };
+      const next = () => { if (cur < steps.length - 1 && stepOk(cur)) show(cur + 1, true); };
+      const prev = () => { if (cur > 0) show(cur - 1, true); };
+      form.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ctf]');
+        if (!b) return;
+        if (b.dataset.ctf === 'next') next(); else prev();
+      });
+      form.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || cur >= steps.length - 1) return;
+        const t = e.target;
+        if (t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.tagName === 'A') return;
+        e.preventDefault();
+        next();
+      });
+      // registered before wireForm's own submit handler: a submit that is not on the last step only moves on
+      form.addEventListener('submit', (e) => {
+        if (cur < steps.length - 1) { e.preventDefault(); e.stopImmediatePropagation(); next(); }
+      });
+      show(0, false);
+    }
     wireForm(form, {
       success: document.getElementById('contactPageSuccess'),
       error: document.getElementById('contactPageError'),
       errorKey: 'contact_error',
       payload: (f) => {
-        const type = f.type.options[f.type.selectedIndex].text;
+        const chip = form.querySelector('input[name="type"]:checked');   // f is form.elements, which has no querySelector
+        const label = chip && chip.closest('label') && chip.closest('label').querySelector('strong');
+        const type = (label && label.textContent) || (chip && chip.value) || '-';
         return {
           type: type,
           name: f.name.value,
