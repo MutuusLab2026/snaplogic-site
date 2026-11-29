@@ -1316,8 +1316,7 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ct-copy.is-copied .ct-i-copy { display: none; }
 .ct-copy.is-copied .ct-i-ok { display: block; }
 .ct-cwrap { position: relative; flex: none; display: inline-flex; }
-.ct-copied { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 6px; background: #0f1a24; color: #fff; font: 600 12px/1.4 Inter, 'Noto Sans KR', sans-serif; pointer-events: none; }   /* a bubble over the button: no row moves when it appears */
-.ct-copied:empty { display: none; }
+.ct-copied { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }   /* not shown: the check on the button is the sign; the live region still tells screen readers "Copied" */
 @media (max-width: 479px) { .ct-list > div { grid-template-columns: 1fr; gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { .ct-copy { transition: none; } }
 .ct-sep { height: 1px; background: #e6ebf0; margin: 24px 0 22px; }   /* between the steps and the contact details in the one side card */
