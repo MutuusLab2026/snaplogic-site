@@ -1279,7 +1279,7 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ctf-prog li.is-done i, .ctf-prog li.is-on i { background: #1a73e8; }
 .ctf-prog li.is-on span { color: #0f1a24; font-weight: 800; }
 .ctf-stage { display: grid; }
-.ctf-step { grid-area: 1 / 1; display: grid; gap: 14px; align-content: start; visibility: hidden; }
+.ctf-step { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 14px; visibility: hidden; }   /* stretches to the tallest step; the buttons sit at its foot */
 .ctf-step.is-current { visibility: visible; }
 .ctf-step h3 { margin: 0 0 6px; font: 800 20px/1.3 Manrope, 'Noto Sans KR', sans-serif; color: #0f1a24; }
 .ctf-step h3:focus { outline: none; }
@@ -1291,12 +1291,12 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ctf-chip:has(input:checked) { border-color: #1a73e8; background: #f4f8ff; box-shadow: 0 0 0 3px rgba(26, 115, 232, .14); }
 .ctf-chip:has(input:checked)::after { content: ''; position: absolute; top: 16px; right: 16px; width: 10px; height: 10px; border-radius: 50%; background: #1a73e8; }
 .ctf-chip:focus-within { outline: 3px solid #1765cc; outline-offset: 3px; }
-.ctf-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
-.ctf-nav .btn { min-width: 120px; }
+.ctf-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 8px; }   /* pinned to the card's foot: the same place on every step */
+.ctf-nav .btn { flex: 0 0 auto; width: 128px; padding-inline: 0; }   /* the same width too (Next / Send / Back) */
 .ctf-ghost { background: #fff; color: #0f1a24; border: 1px solid #c3cdd8; }
 .ctf-ghost:hover { background: #f3f7fa; }
 .ctf-step .consent { margin-top: 2px; }
 .ctf textarea { min-height: 128px; }   /* a step-3 textarea of this height makes the three steps about equally tall (314 / 279 / 314px) */
 .ctf-note { margin: 16px 0 0; font: 400 13px Inter, 'Noto Sans KR', sans-serif; color: #5b6e7f; }
-@media (max-width: 479px) { .ctf-chips { gap: 10px; } .ctf-chip { padding: 16px 14px 14px; } .ctf-chip strong { font-size: 16px; } .ctf-chip span { font-size: 13px; } .ctf-nav .btn { min-width: 104px; } }
+@media (max-width: 479px) { .ctf-chips { gap: 10px; } .ctf-chip { padding: 16px 14px 14px; } .ctf-chip strong { font-size: 16px; } .ctf-chip span { font-size: 13px; } .ctf-nav .btn { width: 112px; } }
 @media (prefers-reduced-motion: reduce) { .ctf-prog i, .ctf-chip { transition: none; } }
