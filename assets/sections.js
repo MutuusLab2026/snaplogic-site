@@ -442,6 +442,24 @@
   </div>
 </section>
 `,
+  /* The navy page hero of the product, plans and resources pages (the frame is shared; only the statement changes):
+       <script src="assets/section.js?v=…" data-section="pagehero" data-title="Every connection^ engineered| with *intent.*"></script>
+     data-title: *word* = the blue word, ^ = a line break on wide screens only, | = a line break on phones only.
+     English only and not translated (like the home hero's name line); the line under it is the same on every page. */
+  pagehero: (o) => {
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const title = esc(o.title || '').replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/\^/g, '<br class="phero-br">').replace(/\|/g, '<br class="phero-brm">');
+    return `
+<!-- HERO: navy, text only. The header stays dark while it is under it (site.js initHeroNav); the .hero rules are the home hero's (site.css), minus the photo. -->
+<section id="hero" class="hero phero" aria-labelledby="pheroTitle">
+  <div class="hero-copy max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+    <h1 id="pheroTitle" translate="no">${title}</h1>
+    <p class="phero-name" translate="no"><b>VegaFencer</b>: Software for Vehicle E/E Architecture·Wiring&nbsp;Harness Design</p>
+  </div>
+</section>
+`;
+  },
   plans: () => `
 <!-- CTA 2 — plans at a glance (home and product; plan contents are not decided yet, see pricing.html) -->
 <section class="hcta" id="plans" aria-labelledby="plansTitle">

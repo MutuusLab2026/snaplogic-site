@@ -1056,7 +1056,7 @@ html[lang="zh"] .hero-sub, html[lang="ja"] .hero-sub { font-family: inherit; }
   .hero-cat { font-size: 19px; white-space: normal; }   /* same steps as the section tagline (22 / 19px) */
 }
 
-/* Product page hero (2026-11-28): the home hero without the photo: the statement, then one line with the name and what it is
+/* Page hero of the product, plans and resources pages (2026-11-28; shared markup: sections.js "pagehero"): the home hero without the photo: the statement, then one line with the name and what it is
    (the home hero's category line, larger). It sits inside the zoomed <main> on wide screens, so it cancels that zoom (its
    copy re-applies --hero-s like the home hero's). */
 .phero h1 { font-size: clamp(38px, 3.6vw, 52px); line-height: 1.08; max-width: 1000px; }
@@ -1077,7 +1077,7 @@ html[lang="zh"] .hero-sub, html[lang="ja"] .hero-sub { font-family: inherit; }
   -webkit-mask: radial-gradient(ellipse 55% 85% at 76% 52%, #000 12%, transparent 100%); mask: radial-gradient(ellipse 55% 85% at 76% 52%, #000 12%, transparent 100%); }
 .phero::after { content: ''; position: absolute; width: 640px; height: 640px; right: 6%; top: 50%; transform: translateY(-46%); border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(26, 115, 232, .16) 0%, transparent 68%); }
-@media (min-width: 1101px) { body[data-page="product"] .phero { zoom: calc(1 / var(--hero-s, 1)); } }
+@media (min-width: 1101px) { .phero { zoom: calc(1 / var(--hero-s, 1)); } }
 @media (max-width: 767px) {
   .phero .hero-copy { margin-top: 0; padding-top: 36px; }
   .phero { padding-bottom: 54.5px; }   /* ink -> edge 57.5px, the phone section rhythm; Core Modules' 48px + its kicker box = 57.5px below the edge */

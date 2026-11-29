@@ -134,11 +134,11 @@ const Controller = {
     });
   },
 
-  /* Product page: the header stays dark while the navy hero is under it and turns light once it has scrolled away (the home
+  /* Pages with the navy page hero (product, plans, resources): the header stays dark while the navy hero is under it and turns light once it has scrolled away (the home
      page does the same in hero.js). header.js starts it dark. */
   initHeroNav() {
     const hero = document.getElementById('hero'), nav = document.getElementById('nav');
-    if (document.body.getAttribute('data-page') !== 'product' || !hero || !nav) return;
+    if (!hero || !hero.classList.contains('phero') || !nav) return;
     let watch = null;
     const start = () => {
       if (watch) watch.disconnect();
