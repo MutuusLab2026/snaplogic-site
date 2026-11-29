@@ -3,14 +3,7 @@
    MODEL — Application Data
    ============================================================= */
 const Model = {
-  gallery: [
-    { img: "assets/img/logic-editor.jpg", caption: "Logic Editor — 회로 설계 뷰" },
-    { img: "assets/img/integrator.jpg", caption: "Integrator — 토폴로지 & 라우팅" },
-    { img: "assets/img/variant-config.jpg", caption: "Variant / Option / Configuration" },
-    { img: "assets/img/drc-bom-report.jpg", caption: "DRC / BOM Report" },
-    { img: "assets/img/harness-drawing.jpg", caption: "Harness — 하네스 도면" },
-    { img: "assets/img/ai-assistant.jpg", caption: "AI Assistant — MCP 기반" },
-  ],
+  gallery: [],   // filled from the resources page's cards (initGalleryEvents)
 };
 
 /* =============================================================
@@ -110,6 +103,7 @@ const Controller = {
       'initNavScroll',
       'initMobileMenu',
       'initGalleryEvents',
+      'initGalleryRows',
       'initLightbox',
       'initShotZoom',
       'initCtaForm',
@@ -354,10 +348,18 @@ const Controller = {
     });
   },
 
-  /* Gallery — event delegation for click + keyboard (Enter/Space) */
+  /* Gallery (resources page) — the lightbox list is the cards that have a picture (data-gallery-img), in page order; the
+     caption is the card's own name and line, so it follows the language. Event delegation for click + keyboard (Enter/Space) */
   initGalleryEvents() {
     const grid = document.getElementById('galleryGrid');
     if (!grid) return;
+    Model.gallery = Array.from(grid.querySelectorAll('[data-gallery-img]')).map((el, i) => {
+      el.dataset.galleryIndex = i;
+      return {
+        img: el.dataset.galleryImg,
+        get caption() { return el.querySelector('.rg-cap strong').textContent + ' — ' + el.querySelector('.rg-cap span').textContent; },
+      };
+    });
     grid.addEventListener('click', (e) => {
       const item = e.target.closest('[data-gallery-index]');
       if (item) openLightbox(parseInt(item.dataset.galleryIndex));
@@ -370,6 +372,57 @@ const Controller = {
           openLightbox(parseInt(item.dataset.galleryIndex));
         }
       }
+    });
+  },
+
+  /* Gallery rows (resources page): each group is a row that scrolls sideways. The row runs on to both screen edges so the
+     neighbouring card shows there: --rg-l / --rg-r are the room (in the row's own units, which the page's zoom changes)
+     between the page's column and the screen's edge. A card that is not fully inside the column is blurred (.is-off);
+     the arrows appear only on a row that overflows and step one card; a card focused by keyboard is scrolled into the column. */
+  initGalleryRows() {
+    const rows = document.querySelectorAll('.rg-group');
+    if (!rows.length) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rows.forEach((g) => {
+      const tr = g.querySelector('.rg-track'), ar = g.querySelector('.rg-arrows');
+      const cards = Array.from(tr.querySelectorAll('.rg-card'));
+      const [prev, next] = ar.querySelectorAll('.rg-ar');
+      const update = () => {
+        const r = g.getBoundingClientRect(), max = tr.scrollWidth - tr.clientWidth;
+        cards.forEach((c) => {
+          const b = c.getBoundingClientRect();
+          c.classList.toggle('is-off', b.right > r.right + 3 || b.left < r.left - 3);
+        });
+        ar.hidden = max <= 2;
+        prev.disabled = tr.scrollLeft <= 2;
+        next.disabled = tr.scrollLeft >= max - 2;
+      };
+      const measure = () => {
+        const r = g.getBoundingClientRect(), k = (g.offsetWidth && r.width / g.offsetWidth) || 1;
+        tr.style.setProperty('--rg-l', Math.max(0, r.left / k) + 'px');
+        tr.style.setProperty('--rg-r', Math.max(0, (document.documentElement.clientWidth - r.right) / k) + 'px');
+        update();
+      };
+      ar.addEventListener('click', (e) => {
+        const b = e.target.closest('.rg-ar');
+        if (!b) return;
+        const gap = parseFloat(getComputedStyle(tr).columnGap) || 0;
+        tr.scrollBy({ left: Number(b.dataset.dir) * (cards[0].offsetWidth + gap), behavior: calm ? 'auto' : 'smooth' });
+      });
+      tr.addEventListener('focusin', (e) => {
+        const c = e.target.closest('.rg-card');
+        if (!c) return;
+        const r = g.getBoundingClientRect(), b = c.getBoundingClientRect();
+        const d = b.right > r.right ? b.right - r.right : (b.left < r.left ? b.left - r.left : 0);
+        if (d) tr.scrollBy({ left: d, behavior: calm ? 'auto' : 'smooth' });
+      });
+      tr.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', measure);
+      window.addEventListener('load', measure);
+      if (window.ResizeObserver) new ResizeObserver(measure).observe(g);   // the layout settles after fonts and images
+      g.classList.add('rg-init');   // the first judgement without the blur's transition
+      measure();
+      setTimeout(() => g.classList.remove('rg-init'), 60);
     });
   },
 

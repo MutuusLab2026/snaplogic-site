@@ -545,6 +545,9 @@ body[data-page="product"] :is(#interface, #integrator, #drc, #power, #library, #
 body[data-page="product"] #product > div > .grid > a { background: #fff; }
 /* Notice on personal information: the site's paper tone (the template colour is a lavender tint) */
 body[data-page="privacy"] #privacy { background: var(--eng-paper); }
+/* Resources page (2026-11-29): paper, white, paper between the navy hero and the navy CTA (the template colour is a lavender tint) */
+body[data-page="resources"] :is(#gallery, #docs) { background: var(--eng-paper); }
+body[data-page="resources"] #videos { background: #fff; }
 /* Pricing page: the plans section on the paper tone, the navy CTA under it (as on the home page) */
 body[data-page="pricing"] #plans { background: var(--eng-paper); }
 /* Home, wide desktop: everything below the hero grows with the screen by the same factor as the hero and header

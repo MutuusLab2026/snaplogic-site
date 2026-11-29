@@ -136,12 +136,7 @@ const i18n = {
     gallery_label: "PRODUCT GALLERY",
     gallery_title: "VegaFencer 제품 화면",
     gallery_desc: "실제 제품의 주요 화면을 살펴보세요. 클릭하면 확대됩니다.",
-    gallery_cap0: "Logic Editor — 회로 설계 뷰",
-    gallery_cap1: "Integrator — 토폴로지 & 라우팅",
-    gallery_cap2: "Variant / Option / Configuration",
-    gallery_cap3: "DRC / BOM Report",
-    gallery_cap4: "Harness — 하네스 도면",
-    gallery_cap5: "AI Assistant — MCP 기반",
+    gallery_prev: "이전 화면", gallery_next: "다음 화면",
 
     // Integrations
     int_label: "ECOSYSTEM",
@@ -389,12 +384,7 @@ const i18n = {
     gallery_label: "PRODUCT GALLERY",
     gallery_title: "VegaFencer product screens",
     gallery_desc: "Explore the key screens of the actual product. Click to enlarge.",
-    gallery_cap0: "Logic Editor — Circuit design view",
-    gallery_cap1: "Integrator — Topology & routing",
-    gallery_cap2: "Variant / Option / Configuration",
-    gallery_cap3: "DRC / BOM Report",
-    gallery_cap4: "Harness — Harness diagram",
-    gallery_cap5: "AI Assistant — MCP-based",
+    gallery_prev: "Previous screens", gallery_next: "Next screens",
 
     // Integrations
     int_label: "ECOSYSTEM",
@@ -642,12 +632,7 @@ const i18n = {
     gallery_label: "产品展示",
     gallery_title: "VegaFencer 产品界面",
     gallery_desc: "浏览实际产品的主要界面。点击可放大。",
-    gallery_cap0: "Logic Editor — 电路设计视图",
-    gallery_cap1: "Integrator — 拓扑与布线",
-    gallery_cap2: "Variant / Option / Configuration",
-    gallery_cap3: "DRC / BOM Report",
-    gallery_cap4: "Harness — 线束图纸",
-    gallery_cap5: "AI Assistant — 基于MCP",
+    gallery_prev: "上一组界面", gallery_next: "下一组界面",
 
     // Integrations
     int_label: "生态系统",
@@ -896,12 +881,7 @@ const i18n = {
     gallery_label: "製品ギャラリー",
     gallery_title: "VegaFencer 製品画面",
     gallery_desc: "実際の製品の主要画面をご覧ください。クリックで拡大します。",
-    gallery_cap0: "Logic Editor — 回路設計ビュー",
-    gallery_cap1: "Integrator — トポロジーとルーティング",
-    gallery_cap2: "Variant / Option / Configuration",
-    gallery_cap3: "DRC / BOM Report",
-    gallery_cap4: "Harness — ハーネス図面",
-    gallery_cap5: "AI Assistant — MCPベース",
+    gallery_prev: "前の画面", gallery_next: "次の画面",
 
     // Integrations
     int_label: "エコシステム",

@@ -27,9 +27,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-<link rel="stylesheet" href="assets/tailwind.css?v=8238d403">
-<link rel="stylesheet" href="assets/site.css?v=99e50ed0">
-<link rel="stylesheet" href="assets/engineering.css?v=424b3538">
+<link rel="stylesheet" href="assets/tailwind.css?v=1bccac08">
+<link rel="stylesheet" href="assets/site.css?v=ff45a32c">
+<link rel="stylesheet" href="assets/engineering.css?v=de8611d3">
 </head>
 <body class="bg-surface antialiased" data-page="resources">
 
@@ -41,57 +41,44 @@
 <script src="assets/section.js?v=75b55412" data-section="pagehero" data-title="A closer examination^| of the *platform.*"></script>
 
 <!-- ============================================================
-     GALLERY
+     GALLERY (2026-11-29): the 10 module screens in the product page's three groups. Each group is a row of cards that
+     scrolls sideways, three in view on wide screens (site.js initGalleryRows); a card not fully inside the page's column is
+     blurred. Click opens the lightbox with previous / next over all cards that have a picture (data-gallery-img).
+     A card without data-gallery-img (DRC / BOM: no screen yet) is a plain, empty window; when its picture arrives, add
+     data-gallery-img, role="button", tabindex="0", data-i18n-aria="zoom_drc" and the <img>, as on the other cards.
      ============================================================ -->
-<section class="py-12 md:py-24 bg-surface-container-low" id="gallery">
+<section class="rg-sec" id="gallery">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
     <div class="text-center mb-16 reveal">
       <p class="font-label text-xs font-bold tracking-[0.2em] uppercase text-primary-container mb-3" data-i18n="gallery_label">PRODUCT GALLERY</p>
       <h2 class="font-headline font-black text-2xl sm:text-3xl md:text-5xl tracking-tight text-on-surface mb-4" data-i18n="gallery_title">VegaFencer 제품 화면</h2>
       <p class="font-body text-on-surface-variant text-lg" data-i18n="gallery_desc">실제 제품의 주요 화면을 살펴보세요. 클릭하면 확대됩니다.</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" id="galleryGrid">
-      <!-- Gallery Item 0 -->
-      <div class="reveal group cursor-pointer rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border border-outline-variant/10" tabindex="0" role="button" data-gallery-index="0" aria-label="Logic Editor — 회로 설계 뷰 — 클릭하여 확대">
-        <div class="overflow-hidden">
-          <img src="assets/img/logic-editor.jpg" alt="Logic Editor — 회로 설계 뷰" loading="lazy" class="w-full block group-hover:scale-105 transition-transform duration-500">
+    <div id="galleryGrid">
+      <div class="rg-group">
+        <h3 class="rg-gh"><span data-i18n="mod_grp1">설계</span><i></i><span class="rg-arrows" hidden><button type="button" class="rg-ar" data-dir="-1" data-i18n-aria="gallery_prev" aria-label="이전 화면"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="rg-ar" data-dir="1" data-i18n-aria="gallery_next" aria-label="다음 화면"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg></button></span></h3>
+        <div class="rg-track">
+          <div class="rg-card" role="button" tabindex="0" data-gallery-img="assets/img/logic-editor-ui.webp" data-i18n-aria="zoom_logic" aria-label="Logic 화면 크게 보기"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — Logic</span></div><img src="assets/img/logic-editor-ui.webp" alt="" loading="lazy" decoding="async"></div><div class="rg-cap"><b translate="no">01</b><strong translate="no">Logic</strong><span data-i18n="mod_logic_sub">핀 단위 연결 정의와 전기적 검증</span></div></div>
+          <div class="rg-card" role="button" tabindex="0" data-gallery-img="assets/img/integrator-ws.webp" data-i18n-aria="zoom_int" aria-label="Integrator 화면 크게 보기"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — Integrator</span></div><img src="assets/img/integrator-ws.webp" alt="" loading="lazy" decoding="async"></div><div class="rg-cap"><b translate="no">02</b><strong translate="no">Integrator</strong><span data-i18n="mod_integrator_sub">회로도와 3D 번들 설계 동기화</span></div></div>
+          <div class="rg-card" role="button" tabindex="0" data-gallery-img="assets/img/harness-ws.webp" data-i18n-aria="zoom_hd" aria-label="Harness 화면 크게 보기"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — Harness</span></div><img src="assets/img/harness-ws.webp" alt="" loading="lazy" decoding="async"></div><div class="rg-cap"><b translate="no">03</b><strong translate="no">Harness</strong><span data-i18n="mod_harness_sub">하네스 도면 자동 생성</span></div></div>
         </div>
-        <div class="px-4 py-3 font-body text-sm text-on-surface-variant" data-i18n="gallery_cap0">Logic Editor — 회로 설계 뷰</div>
       </div>
-      <!-- Gallery Item 1 -->
-      <div class="reveal group cursor-pointer rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border border-outline-variant/10" tabindex="0" role="button" data-gallery-index="1" aria-label="Integrator — 토폴로지 & 라우팅 — 클릭하여 확대">
-        <div class="overflow-hidden">
-          <img src="assets/img/integrator.jpg" alt="Integrator — 토폴로지 & 라우팅" loading="lazy" class="w-full block group-hover:scale-105 transition-transform duration-500">
+      <div class="rg-group">
+        <h3 class="rg-gh"><span data-i18n="mod_grp2">검증 · 관리</span><i></i><span class="rg-arrows" hidden><button type="button" class="rg-ar" data-dir="-1" data-i18n-aria="gallery_prev" aria-label="이전 화면"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="rg-ar" data-dir="1" data-i18n-aria="gallery_next" aria-label="다음 화면"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg></button></span></h3>
+        <div class="rg-track">
+          <div class="rg-card"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — DRC / BOM</span></div><div class="ga-empty"></div></div><div class="rg-cap"><b translate="no">04</b><strong translate="no">DRC / BOM</strong><span data-i18n="mod_drc_sub">24개 규칙 검증과 BOM 출력</span></div></div>
+          <div class="rg-card" role="button" tabindex="0" data-gallery-img="assets/img/power-check-ws.webp" data-i18n-aria="zoom_power" aria-label="Power Check 화면 크게 보기"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — Power Check</span></div><img src="assets/img/power-check-ws.webp" alt="" loading="lazy" decoding="async"></div><div class="rg-cap"><b translate="no">05</b><strong translate="no">Power Check</strong><span data-i18n="mod_power_sub">전원·퓨즈·부하 용량 점검</span></div></div>
+          <div class="rg-card" role="button" tabindex="0" data-gallery-img="assets/img/variant-ws.webp" data-i18n-aria="zoom_variant" aria-label="Variant / Option Configuration 화면 크게 보기"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — Variant / Option</span></div><img src="assets/img/variant-ws.webp" alt="" loading="lazy" decoding="async"></div><div class="rg-cap"><b translate="no">06</b><strong translate="no">Variant / Option</strong><span data-i18n="mod_variant_sub">사양·옵션별 구성 표시</span></div></div>
+          <div class="rg-card" role="button" tabindex="0" data-gallery-img="assets/img/library-ws.webp" data-i18n-aria="zoom_library" aria-label="Library / Symbol Editor 화면 크게 보기"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — Library / Symbol Editor</span></div><img src="assets/img/library-ws.webp" alt="" loading="lazy" decoding="async"></div><div class="rg-cap"><b translate="no">07</b><strong translate="no">Library / Symbol Editor</strong><span data-i18n="mod_library_sub">표준 라이브러리 사용자화</span></div></div>
         </div>
-        <div class="px-4 py-3 font-body text-sm text-on-surface-variant" data-i18n="gallery_cap1">Integrator — 토폴로지 &amp; 라우팅</div>
       </div>
-      <!-- Gallery Item 2 -->
-      <div class="reveal group cursor-pointer rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border border-outline-variant/10" tabindex="0" role="button" data-gallery-index="2" aria-label="Variant / Option / Configuration — 클릭하여 확대">
-        <div class="overflow-hidden">
-          <img src="assets/img/variant-config.jpg" alt="Variant / Option / Configuration" width="1280" height="720" loading="lazy" class="w-full block group-hover:scale-105 transition-transform duration-500">
+      <div class="rg-group">
+        <h3 class="rg-gh"><span data-i18n="mod_grp3">협업 · 연동</span><i></i><span class="rg-arrows" hidden><button type="button" class="rg-ar" data-dir="-1" data-i18n-aria="gallery_prev" aria-label="이전 화면"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="rg-ar" data-dir="1" data-i18n-aria="gallery_next" aria-label="다음 화면"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg></button></span></h3>
+        <div class="rg-track">
+          <div class="rg-card" role="button" tabindex="0" data-gallery-img="assets/img/ai-assistant-screen.jpg" data-i18n-aria="zoom_ai" aria-label="AI Assistant 화면 크게 보기"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — AI Assistant</span></div><img src="assets/img/ai-assistant-screen.jpg" alt="" loading="lazy" decoding="async"></div><div class="rg-cap"><b translate="no">08</b><strong translate="no">AI Assistant</strong><span data-i18n="mod_ai_sub">자연어로 설계 데이터 조회·수정</span></div></div>
+          <div class="rg-card" role="button" tabindex="0" data-gallery-img="assets/img/multiuser-ws.webp" data-i18n-aria="zoom_multi" aria-label="Multiuser Environment 화면 크게 보기"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — Multiuser</span></div><img src="assets/img/multiuser-ws.webp" alt="" loading="lazy" decoding="async"></div><div class="rg-cap"><b translate="no">09</b><strong translate="no">Multiuser</strong><span data-i18n="mod_multiuser_sub">서버 기반 동시 설계와 권한</span></div></div>
+          <div class="rg-card" role="button" tabindex="0" data-gallery-img="assets/img/bridge-ws.webp" data-i18n-aria="zoom_bridge" aria-label="3D CAD Bridge 화면 크게 보기"><div class="ga-frame"><div class="ga-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">VegaFencer — 3D CAD Bridge</span></div><img src="assets/img/bridge-ws.webp" alt="" loading="lazy" decoding="async"></div><div class="rg-cap"><b translate="no">10</b><strong translate="no">3D CAD Bridge</strong><span data-i18n="mod_bridge_sub">CATIA V5·NX와 데이터 교환</span></div></div>
         </div>
-        <div class="px-4 py-3 font-body text-sm text-on-surface-variant" data-i18n="gallery_cap2">Variant / Option / Configuration</div>
-      </div>
-      <!-- Gallery Item 3 -->
-      <div class="reveal group cursor-pointer rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border border-outline-variant/10" tabindex="0" role="button" data-gallery-index="3" aria-label="DRC / BOM Report — 클릭하여 확대">
-        <div class="overflow-hidden">
-          <img src="assets/img/drc-bom-report.jpg" alt="DRC / BOM Report" width="1280" height="720" loading="lazy" class="w-full block group-hover:scale-105 transition-transform duration-500">
-        </div>
-        <div class="px-4 py-3 font-body text-sm text-on-surface-variant" data-i18n="gallery_cap3">DRC / BOM Report</div>
-      </div>
-      <!-- Gallery Item 4 -->
-      <div class="reveal group cursor-pointer rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border border-outline-variant/10" tabindex="0" role="button" data-gallery-index="4" aria-label="Harness — 하네스 도면 — 클릭하여 확대">
-        <div class="overflow-hidden">
-          <img src="assets/img/harness-drawing.jpg" alt="Harness — 하네스 도면" loading="lazy" class="w-full block group-hover:scale-105 transition-transform duration-500">
-        </div>
-        <div class="px-4 py-3 font-body text-sm text-on-surface-variant" data-i18n="gallery_cap4">Harness — 하네스 도면</div>
-      </div>
-      <!-- Gallery Item 5 -->
-      <div class="reveal group cursor-pointer rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border border-outline-variant/10" tabindex="0" role="button" data-gallery-index="5" aria-label="AI Assistant — MCP 기반 — 클릭하여 확대">
-        <div class="overflow-hidden">
-          <img src="assets/img/ai-assistant.jpg" alt="AI Assistant — MCP 기반" loading="lazy" class="w-full block group-hover:scale-105 transition-transform duration-500">
-        </div>
-        <div class="px-4 py-3 font-body text-sm text-on-surface-variant" data-i18n="gallery_cap5">AI Assistant — MCP 기반</div>
       </div>
     </div>
   </div>
@@ -135,8 +122,8 @@
 
 <script src="assets/footer.js?v=808408e2"></script>
 
-<script src="assets/i18n.js?v=e81920eb"></script>
-<script src="assets/site.js?v=63b88c0e"></script>
+<script src="assets/i18n.js?v=95cf0927"></script>
+<script src="assets/site.js?v=568bc7d4"></script>
 <script src="assets/engineering.js?v=e3dfa836"></script>
 </body>
 </html>
