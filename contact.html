@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <link rel="stylesheet" href="assets/tailwind.css?v=1bccac08">
-<link rel="stylesheet" href="assets/site.css?v=43fff55b">
+<link rel="stylesheet" href="assets/site.css?v=a5d2ad82">
 <link rel="stylesheet" href="assets/engineering.css?v=42cde1b4">
 </head>
 <body class="bg-surface antialiased" data-page="contact">
@@ -73,23 +73,25 @@
         <p class="hidden font-body text-secondary" id="contactPageSuccess" role="status" data-i18n="contact_success">감사합니다! 곧 답변드리겠습니다.</p>
       </div>
       <div class="contact-side">
-        <div class="contact-card">
+        <div class="contact-card ct-steps">
+          <h2 data-i18n="ct_next">문의 이후 과정</h2>
+          <ol>
+            <li><i aria-hidden="true">1</i><div><b data-i18n="ct_s1">문의 접수</b><span data-i18n="ct_s1d">남겨 주신 내용을 담당 엔지니어가 확인합니다.</span></div></li>
+            <li><i aria-hidden="true">2</i><div><b data-i18n="ct_s2">담당 엔지니어 회신</b><span data-i18n="ct_s2d">영업일 기준 3일 안에 메일로 연락드립니다.</span></div></li>
+            <li><i aria-hidden="true">3</i><div><b data-i18n="ct_s3">환경 분석과 구성 제안</b><span data-i18n="ct_s3d">귀사의 E/E 설계 환경을 분석해 알맞은 구성을 제안합니다.</span></div></li>
+          </ol>
+        </div>
+        <div class="contact-card ct-direct">
           <h2 data-i18n="ct_info">연락처</h2>
-          <dl class="info-list">
-            <div><dt data-i18n="ct_email">이메일</dt><dd><a class="hover:text-primary-container" href="mailto:tobiaskim@mutuus-lab.com">tobiaskim@mutuus-lab.com</a></dd></div>
-            <div><dt data-i18n="ct_tel">전화</dt><dd class="tbd" data-i18n="ct_tbd">준비 중</dd></div>
-            <div><dt data-i18n="ct_address">주소</dt><dd class="tbd" data-i18n="ct_tbd">준비 중</dd></div>
-          </dl>
+          <p><a class="hover:text-primary-container" href="mailto:tobiaskim@mutuus-lab.com">tobiaskim@mutuus-lab.com</a></p>
+          <p class="ct-co"><span translate="no">RoisCompany</span> · <span data-i18n="ct_ceo">대표자</span> <span translate="no">서현아</span></p>
         </div>
-        <div class="contact-card">
-          <h2 data-i18n="ct_company">회사 정보</h2>
-          <dl class="info-list">
-            <div><dt data-i18n="ct_name">상호</dt><dd translate="no">RoisCompany</dd></div>
-            <div><dt data-i18n="ct_ceo">대표자</dt><dd translate="no">서현아</dd></div>
-            <div><dt data-i18n="ct_bizno">사업자등록번호</dt><dd class="tbd" data-i18n="ct_tbd">준비 중</dd></div>
-            <div><dt data-i18n="ct_ecom">통신판매업 신고번호</dt><dd class="tbd" data-i18n="ct_tbd">준비 중</dd></div>
-          </dl>
-        </div>
+        <!-- Hidden until the values exist (2026-11-29, user): the old "준비 중" rows. Put them back when decided: phone, address,
+             business registration no., e-commerce registration no. (the full cards were: Contact details and Company information)
+             <div><dt data-i18n="ct_tel">전화</dt><dd class="tbd" data-i18n="ct_tbd">준비 중</dd></div>
+             <div><dt data-i18n="ct_address">주소</dt><dd class="tbd" data-i18n="ct_tbd">준비 중</dd></div>
+             <div><dt data-i18n="ct_bizno">사업자등록번호</dt><dd class="tbd" data-i18n="ct_tbd">준비 중</dd></div>
+             <div><dt data-i18n="ct_ecom">통신판매업 신고번호</dt><dd class="tbd" data-i18n="ct_tbd">준비 중</dd></div> -->
       </div>
     </div>
   </div>
@@ -98,7 +100,7 @@
 
 <script src="assets/footer.js?v=808408e2"></script>
 
-<script src="assets/i18n.js?v=038d45f6"></script>
+<script src="assets/i18n.js?v=d6509167"></script>
 <script src="assets/site.js?v=ed519fbd"></script>
 <script src="assets/engineering.js?v=e3dfa836"></script>
 </body>
