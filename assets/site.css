@@ -505,7 +505,6 @@ body:not([data-page="home"]) section[id] { scroll-margin-top: var(--page-nav-h);
 
 .page-intro { max-width: 80rem; margin: 0 auto; padding: 56px 16px 32px; text-align: center; }
 @media (min-width: 768px) { .page-intro { padding: 72px 32px 40px; } }
-.docs-slot { aspect-ratio: auto; min-height: 220px; }
 
 /* Contact page */
 body[data-page="contact"] .footer-contact { display: none; }

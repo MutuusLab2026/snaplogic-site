@@ -35,7 +35,7 @@ if (location.protocol === 'file:') {
   // same in every language. Sub-items hang below their item on a thin line and unfold one by one when the card opens.
   var menus = {
     product: [],   // built from productNav below (three columns)
-    resources: [['sub_screens', '제품 화면', '#gallery'], ['sub_videos', '구동 영상', '#videos'], ['sub_docs', '문서', '#docs']],
+    resources: [['sub_screens', '제품 화면', '#gallery'], ['sub_videos', '구동 영상', '#videos']],
     pricing: [['pricing_title', '요금제', '#plans'], ['nav_demo', '도입 문의', '#cta']]
   };
   // The product page's sections, in page order: ONE list for the tab's card (below) and the floating menu on the left
