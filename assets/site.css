@@ -1259,10 +1259,6 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 @keyframes ct-lit { from { background: #fff; box-shadow: 0 0 0 0 rgba(123, 228, 238, 0); } to { background: #1a73e8; box-shadow: 0 0 0 5px rgba(123, 228, 238, .14); } }
 @keyframes ct-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .ct-steps.is-on .ct-nd, .ct-steps.is-on .ct-sg { animation: none; } }
-.ct-direct p { margin: 0; font: 600 18px Inter, sans-serif; color: #0f1a24; }
-.ct-direct a { color: #1765cc; text-decoration: none; }
-.ct-direct a:hover { text-decoration: underline; }
-.ct-direct .ct-co { margin-top: 10px; font-size: 15px; font-weight: 400; color: #5b6e7f; }
 .ct-head { max-width: 900px; margin-bottom: 40px; }   /* the section's name block above the form and the cards (the product page's template) */
 
 /* Contact form in three steps (2026-11-29, site.js initContactPage): a progress bar, then type -> contact -> message. The steps share
@@ -1300,3 +1296,26 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ctf-note { margin: 16px 0 0; font: 400 13px Inter, 'Noto Sans KR', sans-serif; color: #5b6e7f; }
 @media (max-width: 479px) { .ctf-chips { gap: 10px; } .ctf-chip { padding: 16px 14px 14px; } .ctf-chip strong { font-size: 16px; } .ctf-chip span { font-size: 13px; } .ctf-nav .btn { width: 112px; } }
 @media (prefers-reduced-motion: reduce) { .ctf-prog i, .ctf-chip { transition: none; } }
+
+/* Contact card (2026-11-29): a list of what is known (email with a copy button, company name, representative); more rows
+   (phone, address, registration numbers) join this list when they exist (see the comment in contact.html) */
+.ct-list { margin: 0; }
+.ct-list > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid #e6ebf0; align-items: center; }
+.ct-list > div:first-child { border-top: 0; padding-top: 0; }
+.ct-list dt { font: 600 14px Inter, 'Noto Sans KR', sans-serif; color: #5b6e7f; }
+.ct-list dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 600 17px Inter, 'Noto Sans KR', sans-serif; color: #0f1a24; overflow-wrap: anywhere; }
+.ct-list dd a { color: #1765cc; text-decoration: none; }
+.ct-list dd a:hover { text-decoration: underline; }
+.ct-copy { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #c3cdd8; border-radius: 8px; background: #fff; color: #414754; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.ct-copy:hover { background: #f3f7fa; border-color: #9aa9b8; }
+.ct-copy:focus-visible { outline: 3px solid #1765cc; outline-offset: 2px; }
+.ct-copy svg { width: 18px; height: 18px; }
+.ct-copy .ct-i-ok { display: none; }
+.ct-copy.is-copied { color: #15803d; border-color: #15803d; }
+.ct-copy.is-copied .ct-i-copy { display: none; }
+.ct-copy.is-copied .ct-i-ok { display: block; }
+.ct-cwrap { position: relative; flex: none; display: inline-flex; }
+.ct-copied { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 6px; background: #0f1a24; color: #fff; font: 600 12px/1.4 Inter, 'Noto Sans KR', sans-serif; pointer-events: none; }   /* a bubble over the button: no row moves when it appears */
+.ct-copied:empty { display: none; }
+@media (max-width: 479px) { .ct-list > div { grid-template-columns: 1fr; gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .ct-copy { transition: none; } }

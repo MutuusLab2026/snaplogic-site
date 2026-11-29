@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <link rel="stylesheet" href="assets/tailwind.css?v=1bccac08">
-<link rel="stylesheet" href="assets/site.css?v=ed7ba6c7">
+<link rel="stylesheet" href="assets/site.css?v=1a376523">
 <link rel="stylesheet" href="assets/engineering.css?v=42cde1b4">
 </head>
 <body class="bg-surface antialiased" data-page="contact">
@@ -111,8 +111,11 @@
         </div>
         <div class="contact-card ct-direct">
           <h2 data-i18n="ct_info">연락처</h2>
-          <p><a class="hover:text-primary-container" href="mailto:tobiaskim@mutuus-lab.com">tobiaskim@mutuus-lab.com</a></p>
-          <p class="ct-co"><span translate="no">RoisCompany</span> · <span data-i18n="ct_ceo">대표자</span> <span translate="no">서현아</span></p>
+          <dl class="ct-list">
+            <div><dt data-i18n="ct_email">이메일</dt><dd><a href="mailto:tobiaskim@mutuus-lab.com">tobiaskim@mutuus-lab.com</a><span class="ct-cwrap"><button class="ct-copy" type="button" data-copy="tobiaskim@mutuus-lab.com" data-i18n-aria="ct_copy" aria-label="이메일 주소 복사"><svg class="ct-i-copy" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.6"/></svg><svg class="ct-i-ok" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2"/></svg></button><span class="ct-copied" role="status" aria-live="polite" data-i18n-copied="ct_copied"></span></span></dd></div>
+            <div><dt data-i18n="ct_name">상호</dt><dd translate="no">RoisCompany</dd></div>
+            <div><dt data-i18n="ct_ceo">대표자</dt><dd translate="no">서현아</dd></div>
+          </dl>
         </div>
         <!-- Hidden until the values exist (2026-11-29, user): the old "준비 중" rows. Put them back when decided: phone, address,
              business registration no., e-commerce registration no. (the full cards were: Contact details and Company information)
@@ -128,8 +131,8 @@
 
 <script src="assets/footer.js?v=808408e2"></script>
 
-<script src="assets/i18n.js?v=2f859d42"></script>
-<script src="assets/site.js?v=b93f84f7"></script>
+<script src="assets/i18n.js?v=0a0a2da0"></script>
+<script src="assets/site.js?v=353bf433"></script>
 <script src="assets/engineering.js?v=e3dfa836"></script>
 </body>
 </html>

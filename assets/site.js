@@ -123,6 +123,7 @@ const Controller = {
       'initAnchorSettle',
       'initContactPage',
       'initContactFlow',
+      'initCopyButtons',
       'initLogicTour',
     ].forEach((step) => {
       try { this[step](); } catch (err) { console.error('VegaFencer: ' + step + ' failed', err); }
@@ -362,6 +363,41 @@ const Controller = {
       card.classList.add('is-on');
     }, { threshold: 0.6 });
     io.observe(card);
+  },
+
+  /* Copy buttons (data-copy="text", contact page): copies the text, shows a check on the button and "Copied" beside it for
+     about 2s (the line is a live region, so screen readers say it too). Falls back to a hidden textarea where the
+     clipboard API is missing or refused. */
+  initCopyButtons() {
+    const t = () => i18n[savedLang()] || i18n.ko;
+    const legacy = (text) => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      ta.remove();
+      return ok;
+    };
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      const note = btn.parentElement.querySelector('[data-i18n-copied]');
+      let timer = null;
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.copy;
+        const done = (ok) => {
+          if (!ok) return;
+          btn.classList.add('is-copied');
+          if (note) note.textContent = t().ct_copied || i18n.ko.ct_copied;
+          clearTimeout(timer);
+          timer = setTimeout(() => { btn.classList.remove('is-copied'); if (note) note.textContent = ''; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => done(true), () => done(legacy(text)));
+        } else {
+          done(legacy(text));
+        }
+      });
+    });
   },
 
   /* Gallery (resources page) — the lightbox list is the cards that have a picture (data-gallery-img), in page order; the
