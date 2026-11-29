@@ -974,6 +974,7 @@ const Controller = {
     if (steps.length) {
       const prog = Array.from(form.querySelectorAll('.ctf-prog li'));
       const stepError = document.getElementById('contactStepError');
+      const emailHint = document.getElementById('ctfEmailHint');
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const text = (key, fallback) => { const t = i18n[savedLang()] || i18n.ko; return t[key] || fallback; };
       let cur = 0;
@@ -994,6 +995,7 @@ const Controller = {
       };
       const stepOk = (n) => {
         if (stepError) { stepError.classList.add('hidden'); stepError.style.display = ''; }
+        if (emailHint) emailHint.classList.remove('hidden');
         for (const el of steps[n].querySelectorAll('input, select, textarea')) {
           if (!el.checkValidity()) { el.reportValidity(); return false; }
         }
@@ -1001,6 +1003,7 @@ const Controller = {
           stepError.textContent = text('cta_business_only', 'Please enter a business email.');
           stepError.classList.remove('hidden');
           stepError.style.display = 'block';
+          if (emailHint) emailHint.classList.add('hidden');   // the red error says the same, in this place
           form.elements.email.focus();
           return false;
         }

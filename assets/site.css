@@ -1326,3 +1326,6 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ctf-step[data-step="3"] textarea { flex: 1 1 auto; }
 .ctf-step[data-step="2"] .two { flex: 1 1 auto; }
 .ctf-step[data-step="2"] .two > label { align-content: start; }
+.ctf-hint { margin: 0; display: flex; align-items: flex-start; gap: 8px; font: 400 14px/1.5 Inter, 'Noto Sans KR', sans-serif; color: #5b6e7f; }   /* the business-email rule, said before it is broken (the red error takes this place when it is) */
+.ctf-hint svg { flex: none; width: 16px; height: 16px; margin-top: 3px; color: #1765cc; }
+.ctf-hint.hidden { display: none; }

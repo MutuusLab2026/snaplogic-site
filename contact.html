@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <link rel="stylesheet" href="assets/tailwind.css?v=1bccac08">
-<link rel="stylesheet" href="assets/site.css?v=c5b35bdc">
+<link rel="stylesheet" href="assets/site.css?v=fcbcf34e">
 <link rel="stylesheet" href="assets/engineering.css?v=42cde1b4">
 </head>
 <body class="bg-surface antialiased" data-page="contact">
@@ -80,9 +80,10 @@
                 <label><span><span data-i18n="contact_company">회사명</span> <em class="op" data-i18n="ct_optional">(선택)</em></span><input type="text" name="company" autocomplete="organization"></label>
               </div>
               <div class="two">
-                <label><span><span data-i18n="contact_email">이메일</span> <b class="rq" aria-hidden="true">*</b></span><input type="email" name="email" autocomplete="email" required></label>
+                <label><span><span data-i18n="contact_email">이메일</span> <b class="rq" aria-hidden="true">*</b></span><input type="email" name="email" autocomplete="email" required aria-describedby="ctfEmailHint"></label>
                 <label><span><span data-i18n="ct_phone_n">전화번호</span> <em class="op" data-i18n="ct_optional">(선택)</em></span><input type="tel" name="phone" autocomplete="tel"></label>
               </div>
+              <p class="ctf-hint" id="ctfEmailHint"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="ct_email_hint">업무용 이메일을 입력해 주세요. Gmail 등 개인 이메일은 사용할 수 없습니다.</span></p>
               <p class="hidden text-sm text-red-500 font-body" id="contactStepError" role="alert"></p>
               <div class="ctf-nav"><button class="btn ctf-ghost" type="button" data-ctf="prev" data-i18n="ct_btn_prev">이전</button><button class="btn btn-primary" type="button" data-ctf="next" data-i18n="ct_btn_next">다음</button></div>
             </section>
@@ -131,8 +132,8 @@
 
 <script src="assets/footer.js?v=808408e2"></script>
 
-<script src="assets/i18n.js?v=0a0a2da0"></script>
-<script src="assets/site.js?v=353bf433"></script>
+<script src="assets/i18n.js?v=308b2724"></script>
+<script src="assets/site.js?v=28654c3a"></script>
 <script src="assets/engineering.js?v=e3dfa836"></script>
 </body>
 </html>
