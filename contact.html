@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <link rel="stylesheet" href="assets/tailwind.css?v=1bccac08">
-<link rel="stylesheet" href="assets/site.css?v=6dd9992f">
+<link rel="stylesheet" href="assets/site.css?v=40eb6861">
 <link rel="stylesheet" href="assets/engineering.css?v=42cde1b4">
 </head>
 <body class="bg-surface antialiased" data-page="contact">
@@ -99,18 +99,18 @@
         <p class="hidden font-body text-secondary" id="contactPageSuccess" role="status" data-i18n="contact_success">감사합니다! 곧 답변드리겠습니다.</p>
       </div>
       <div class="contact-side">
-        <!-- The three steps: dots joined by a line. When the card comes into view the line runs down and the dots light in turn,
-             once, 3.4s (site.js initContactFlow); without motion (or without JS) it is simply the finished picture. -->
+        <!-- One card on the right: the three steps (dots joined by a line; when the card comes into view the line runs down and the
+             dots light in turn, once, 3.4s: site.js initContactFlow; without motion or JS it is the finished picture), then the contact
+             details. More rows (phone, address, registration numbers) join the list when they exist (see the comment below). -->
         <div class="contact-card ct-steps">
-          <h2 data-i18n="ct_next">문의 과정</h2>
+          <h3 class="ct-sideh" data-i18n="ct_next">문의 과정</h3>
           <ol role="list">
             <li style="--d:0.0s"><span class="ct-nd" aria-hidden="true"></span><span class="ct-sg" aria-hidden="true"></span><div><b data-i18n="ct_s1">문의 접수</b><span data-i18n="ct_s1d">남겨 주신 내용을 담당 엔지니어가 확인합니다.</span></div></li>
             <li style="--d:1.2s"><span class="ct-nd" aria-hidden="true"></span><span class="ct-sg" aria-hidden="true"></span><div><b data-i18n="ct_s2">담당 엔지니어 회신</b><span data-i18n="ct_s2d">영업일 기준 3일 안에 메일로 연락드립니다.</span></div></li>
             <li style="--d:2.4s"><span class="ct-nd" aria-hidden="true"></span><div><b data-i18n="ct_s3">환경 분석과 구성 제안</b><span data-i18n="ct_s3d">귀사의 E/E 설계 환경을 분석해 알맞은 구성을 제안합니다.</span></div></li>
           </ol>
-        </div>
-        <div class="contact-card ct-direct">
-          <h2 data-i18n="ct_info">연락처</h2>
+          <div class="ct-sep"></div>
+          <h3 class="ct-sideh" data-i18n="ct_info">연락처</h3>
           <dl class="ct-list">
             <div><dt data-i18n="ct_email">이메일</dt><dd><a href="mailto:tobiaskim@mutuus-lab.com">tobiaskim@mutuus-lab.com</a><span class="ct-cwrap"><button class="ct-copy" type="button" data-copy="tobiaskim@mutuus-lab.com" data-i18n-aria="ct_copy" aria-label="이메일 주소 복사"><svg class="ct-i-copy" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.6"/></svg><svg class="ct-i-ok" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2"/></svg></button><span class="ct-copied" role="status" aria-live="polite" data-i18n-copied="ct_copied"></span></span></dd></div>
             <div><dt data-i18n="ct_name">상호</dt><dd translate="no">RoisCompany</dd></div>
