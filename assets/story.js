@@ -102,6 +102,7 @@
     svg.setAttribute('aria-label', T.story_aria);
     updateCtl();
   }
+  var WIDE = window.matchMedia('(min-width: 768px)');   // desktop and tablet: full-width bar, buttons in the text card; phones keep the bar and buttons as one group
   var ctl = null, bar = null, bPause = null, bReplay = null, paused = false, ended = false;   // the progress bar and its two buttons (made below)
   setLabel();
   new MutationObserver(setLabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
@@ -199,6 +200,8 @@
   var AXISX = 0;
   function placeCtl() {
     if (!ctl) return;
+    var art0 = box.parentNode;
+    if (WIDE.matches) { ctl.style.left = ''; ctl.style.top = (art0.offsetTop + art0.offsetHeight - ctl.offsetHeight) + 'px'; return; }   // wide: the bar runs the page's width (CSS) along the picture's bottom edge
     var b = box.getBoundingClientRect(), st = ctl.parentNode.getBoundingClientRect(), z = b.width / box.offsetWidth || 1, art = box.parentNode;
     ctl.style.left = ((b.left - st.left + AXISX) / z) + 'px';
     ctl.style.top = (art.offsetTop + art.offsetHeight - 30 - ctl.offsetHeight / 2) + 'px';   // the bar's middle 30px above the picture's bottom
@@ -292,8 +295,8 @@
     if (!ctl) return;
     var T = i18n[document.documentElement.lang] || i18n.ko;
     var lp = paused ? (T.story_play || 'Play') : (T.story_pause || 'Pause'), lr = T.story_replay || 'Replay';
-    bPause.innerHTML = paused ? ICON.play : ICON.pause; bPause.setAttribute('aria-label', lp); bPause.title = lp; bPause.disabled = ended;
-    bReplay.innerHTML = ICON.replay; bReplay.setAttribute('aria-label', lr); bReplay.title = lr;
+    bPause.innerHTML = (paused ? ICON.play : ICON.pause) + '<span class="story-btn-t">' + lp + '</span>'; bPause.setAttribute('aria-label', lp); bPause.title = lp; bPause.disabled = ended;
+    bReplay.innerHTML = ICON.replay + '<span class="story-btn-t">' + lr + '</span>'; bReplay.setAttribute('aria-label', lr); bReplay.title = lr;
   }
   var setBar = function (t) { bar.style.transform = 'scaleX(' + (t / END).toFixed(4) + ')'; };
   var raf = 0, t0 = 0, tPlay = 0;
@@ -301,10 +304,10 @@
     var t = Math.min(END, (now - t0) / 1000);
     tPlay = t; render(t); setBar(t);
     if (t < END) raf = requestAnimationFrame(frame);
-    else { raf = 0; ended = true; updateCtl(); }
+    else { raf = 0; ended = true; ctl.classList.add('done'); updateCtl(); }   // the end: the bar fades out (the buttons stay)
   }
   function start() {
-    stop(); paused = false; ended = false; ctl.classList.remove('off'); updateCtl();
+    stop(); paused = false; ended = false; ctl.classList.remove('off', 'done'); updateCtl();
     render(0); setBar(0); placeCtl();
     raf = requestAnimationFrame(function (now) { t0 = now; frame(now); });
   }
@@ -315,26 +318,50 @@
     updateCtl();
   });
   bReplay.addEventListener('click', start);
-  placeCtl(); updateCtl();
+  var btnsEl = ctl.querySelector('.story-btns'), cardCtl = null;
+  function dock() {
+    if (card && WIDE.matches) {
+      if (!cardCtl) { cardCtl = document.createElement('div'); cardCtl.className = 'story-card-ctl'; }
+      cardCtl.appendChild(btnsEl); card.appendChild(cardCtl);
+    } else {
+      ctl.appendChild(btnsEl);
+      if (cardCtl && cardCtl.parentNode) cardCtl.parentNode.removeChild(cardCtl);
+    }
+    placeCtl();
+  }
+  WIDE.addEventListener('change', dock);
+  dock(); updateCtl();
   render(0);
   if (!('IntersectionObserver' in window)) { start(); return; }
   var inView = false, boxRatio = 0;
   var restart = function () { inView = true; start(); };
-  var reset = function () { inView = false; stop(); paused = false; ended = false; render(0); setBar(0); ctl.classList.add('off'); updateCtl(); };
+  var reset = function () { inView = false; stop(); paused = false; ended = false; render(0); setBar(0); ctl.classList.remove('done'); ctl.classList.add('off'); updateCtl(); };
   new IntersectionObserver(function (es) {
     var e = es[es.length - 1];
     boxRatio = e.intersectionRatio;
     if (e.intersectionRatio >= 0.35 && !inView) restart();
     else if (!e.isIntersecting && inView) reset();
   }, { threshold: [0, 0.35] }).observe(box);
-  /* The text card scrolled up out of sight (behind the header counts as out): back to the first frame, and it plays
-     again when the card (and the picture) come back into view. */
+  /* Scrolled up out of sight (behind the header counts as out): back to the first frame, and it plays again when it (and the
+     picture) come back into view. What is watched is the pause / replay buttons where they sit in the text card (desktop and
+     tablet), so the animation resets at the moment those buttons disappear; on phones, where the buttons are with the bar
+     under the picture, it is the text card. */
   if (card) {
     var nav = document.getElementById('nav'), navH = nav ? nav.offsetHeight : 0;
-    new IntersectionObserver(function (es) {
-      var e = es[es.length - 1];
-      if (!e.isIntersecting && e.boundingClientRect.bottom <= navH + 1 && inView) reset();
-      else if (e.isIntersecting && !inView && boxRatio >= 0.35) restart();
-    }, { rootMargin: '-' + navH + 'px 0px 0px 0px', threshold: [0] }).observe(card);
+    var cardIO = null, watched = null;
+    var watchCard = function () {
+      var target = (WIDE.matches && cardCtl) ? cardCtl : card;
+      if (target === watched) return;
+      if (cardIO) cardIO.disconnect();
+      watched = target;
+      cardIO = new IntersectionObserver(function (es) {
+        var e = es[es.length - 1];
+        if (!e.isIntersecting && e.boundingClientRect.bottom <= navH + 1 && inView) reset();
+        else if (e.isIntersecting && !inView && boxRatio >= 0.35) restart();
+      }, { rootMargin: '-' + navH + 'px 0px 0px 0px', threshold: [0] });
+      cardIO.observe(target);
+    };
+    WIDE.addEventListener('change', watchCard);
+    watchCard();
   }
 })();
