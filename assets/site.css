@@ -1254,3 +1254,4 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ct-direct a { color: #1765cc; text-decoration: none; }
 .ct-direct a:hover { text-decoration: underline; }
 .ct-direct .ct-co { margin-top: 8px; font-size: 14px; font-weight: 400; color: #5b6e7f; }
+.ct-head { max-width: 900px; margin-bottom: 40px; }   /* the section's name block above the form and the cards (the product page's template) */
