@@ -1290,7 +1290,8 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ctf-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; }   /* 14px step gap + 10px = 24px above the buttons, the same as the title's 24px above the first element */   /* pinned to the card's foot: the same place on every step */
 .ctf-nav .btn { flex: 0 0 auto; width: 128px; padding-inline: 0; }   /* the same width too (Next / Send / Back) */
 .ctf-ghost { background: #fff; color: #0f1a24; border: 1px solid #c3cdd8; }
-.ctf-ghost:hover { background: #f3f7fa; }
+.ctf-ghost:hover:not(:disabled) { background: #f3f7fa; }
+.ctf-ghost:disabled { background: #f6f8fa; border-color: #e6ebf0; color: #a7b3be; cursor: not-allowed; }   /* step 1 has nothing before it: the Back button is there, but plainly not usable */
 .ctf-step .consent { margin-top: 2px; }
 .ctf textarea { min-height: 128px; }   /* a step-3 textarea of this height makes the three steps about equally tall (314 / 279 / 314px) */
 .ctf-note { margin: 16px 0 0; font: 400 13px Inter, 'Noto Sans KR', sans-serif; color: #5b6e7f; }
