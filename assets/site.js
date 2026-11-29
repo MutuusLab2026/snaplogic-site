@@ -122,6 +122,7 @@ const Controller = {
       'initAgentAnimation',
       'initAnchorSettle',
       'initContactPage',
+      'initContactFlow',
       'initLogicTour',
     ].forEach((step) => {
       try { this[step](); } catch (err) { console.error('VegaFencer: ' + step + ' failed', err); }
@@ -346,6 +347,21 @@ const Controller = {
     header.addEventListener('focusout', (e) => {
       if (toggle.getAttribute('aria-expanded') === 'true' && e.relatedTarget && !header.contains(e.relatedTarget)) close();
     });
+  },
+
+  /* Contact page: the "after your inquiry" steps draw themselves once when the card comes into view (line down, dots lit in
+     turn, 3.4s, CSS .ct-steps .is-on). With reduced motion, or without IntersectionObserver, nothing is hidden first. */
+  initContactFlow() {
+    const card = document.querySelector('.ct-steps');
+    if (!card || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    card.classList.add('is-pre');
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      card.classList.remove('is-pre');
+      card.classList.add('is-on');
+    }, { threshold: 0.6 });
+    io.observe(card);
   },
 
   /* Gallery (resources page) — the lightbox list is the cards that have a picture (data-gallery-img), in page order; the
