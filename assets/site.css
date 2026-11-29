@@ -1207,7 +1207,7 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 /* Resources page gallery (2026-11-29): the 10 module screens in the product page's three groups, each a row of cards that
    scrolls sideways (three in view on wide screens, two and a sliver on tablets, one and a sliver on phones). The row runs on to
    the screen's edges: site.js initGalleryRows sets --rg-l / --rg-r (the room between the page's column and the screen's
-   edge) so the neighbouring card shows there, blurred (.is-off), while the cards in view still sit in the column. */
+   edge) so the neighbouring card shows there, blurred , while the cards in view still sit in the column. */
 .rg-sec { overflow-x: hidden; overflow-x: clip; padding: 48px 0 57.5px; }   /* phone: 48px + the kicker's box = 57.5px, the phone section rhythm */
 @media (min-width: 768px) { .rg-sec { padding: 73px 0 96px; } }   /* top air = the hero's bottom air, as on the product page */
 .rg-group + .rg-group { margin-top: 40px; }
@@ -1230,15 +1230,13 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .rg-track::-webkit-scrollbar { display: none; }
 @media (min-width: 640px) { .rg-track { grid-auto-columns: calc((100% - 24px) / 2.15); gap: 24px; } }
 @media (min-width: 1100px) { .rg-track { grid-auto-columns: calc((100% - 48px) / 3); } }
-.rg-card { display: block; scroll-snap-align: start; transition: transform .25s, filter .4s; }
+.rg-card { display: block; scroll-snap-align: start; transition: transform .25s; }
 .rg-card[role="button"] { cursor: pointer; }
 .rg-card[role="button"]:hover { transform: translateY(-4px); }
 .rg-card .ga-frame { box-shadow: 0 18px 36px -20px rgba(8, 30, 48, .4); }
 .rg-card .ga-bar { height: 22px; }
 .rg-card .ga-bar span { font-size: 10.5px; }
-.rg-card.is-off { filter: blur(5px); }   /* only partly inside the page's column: blurred, same size and opacity */
-@media (min-width: 1100px) { .rg-card.is-off { filter: blur(8px); } }
-.rg-init .rg-card { transition: none; }
+/* the blur of a card that sticks out of the page's column is set by site.js initGalleryRows (inline filter), same size and opacity */
 .rg-cap { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; padding: 14px 4px 0; align-items: baseline; }
 .rg-cap b { font: 700 12px 'Space Grotesk', sans-serif; letter-spacing: .12em; color: #1765cc; grid-row: 1 / 3; }
 .rg-cap strong { font: 800 17px/1.25 Manrope, 'Noto Sans KR', sans-serif; color: #0f1a24; }

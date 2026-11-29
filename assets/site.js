@@ -377,7 +377,7 @@ const Controller = {
 
   /* Gallery rows (resources page): each group is a row that scrolls sideways. The row runs on to both screen edges so the
      neighbouring card shows there: --rg-l / --rg-r are the room (in the row's own units, which the page's zoom changes)
-     between the page's column and the screen's edge. A card that is not fully inside the column is blurred (.is-off);
+     between the page's column and the screen's edge. A card that sticks out of the column is blurred by how far it sticks out;
      the arrows appear only on a row that overflows and step one card; a card focused by keyboard is scrolled into the column. */
   initGalleryRows() {
     const rows = document.querySelectorAll('.rg-group');
@@ -387,16 +387,24 @@ const Controller = {
       const tr = g.querySelector('.rg-track'), ar = g.querySelector('.rg-arrows');
       const cards = Array.from(tr.querySelectorAll('.rg-card'));
       const [prev, next] = ar.querySelectorAll('.rg-ar');
+      /* The blur follows how far a card sticks out of the page's column, every frame: a card sliding into place loses its
+         blur as it moves and is sharp the moment it sits in the column (no transition to wait for). */
+      const maxBlur = window.matchMedia('(min-width: 1100px)');
+      let queued = false;
       const update = () => {
-        const r = g.getBoundingClientRect(), max = tr.scrollWidth - tr.clientWidth;
+        queued = false;
+        const r = g.getBoundingClientRect(), max = tr.scrollWidth - tr.clientWidth, top = maxBlur.matches ? 8 : 5;
         cards.forEach((c) => {
           const b = c.getBoundingClientRect();
-          c.classList.toggle('is-off', b.right > r.right + 3 || b.left < r.left - 3);
+          const out = Math.max(0, r.left - b.left, b.right - r.right);   // px outside the column
+          const px = out <= 3 ? 0 : Math.min(1, out / b.width) * top;
+          c.style.filter = px > 0.2 ? 'blur(' + px.toFixed(1) + 'px)' : '';
         });
         ar.hidden = max <= 2;
         prev.disabled = tr.scrollLeft <= 2;
         next.disabled = tr.scrollLeft >= max - 2;
       };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
       const measure = () => {
         const r = g.getBoundingClientRect(), k = (g.offsetWidth && r.width / g.offsetWidth) || 1;
         tr.style.setProperty('--rg-l', Math.max(0, r.left / k) + 'px');
@@ -416,13 +424,11 @@ const Controller = {
         const d = b.right > r.right ? b.right - r.right : (b.left < r.left ? b.left - r.left : 0);
         if (d) tr.scrollBy({ left: d, behavior: calm ? 'auto' : 'smooth' });
       });
-      tr.addEventListener('scroll', update, { passive: true });
+      tr.addEventListener('scroll', queue, { passive: true });
       window.addEventListener('resize', measure);
       window.addEventListener('load', measure);
       if (window.ResizeObserver) new ResizeObserver(measure).observe(g);   // the layout settles after fonts and images
-      g.classList.add('rg-init');   // the first judgement without the blur's transition
       measure();
-      setTimeout(() => g.classList.remove('rg-init'), 60);
     });
   },
 
