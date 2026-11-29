@@ -1244,11 +1244,11 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .rg-head { margin-bottom: 40px; }   /* between the section's name block and its first row */
 
 /* Contact page (2026-11-29): beside the form, what happens after an inquiry (three steps) and the direct contact line */
-.ct-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.ct-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
 .ct-steps li { position: relative; padding-left: 36px; }
 .ct-nd { position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; border: 2px solid #1a73e8; background: #1a73e8; box-shadow: 0 0 0 4px rgba(123, 228, 238, .14); }
-.ct-steps li:not(:last-child)::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: -28px; width: 2px; background: #d5dbe2; }   /* the grey rail, 26px gap + the dot's 2px offset */
-.ct-sg { position: absolute; left: 7px; top: 18px; bottom: -28px; width: 2px; background: linear-gradient(#1a73e8, #7be4ee); transform-origin: top; }
+.ct-steps li:not(:last-child)::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: -24px; width: 2px; background: #d5dbe2; }   /* the grey rail, 22px gap + the dot's 2px offset */
+.ct-sg { position: absolute; left: 7px; top: 18px; bottom: -24px; width: 2px; background: linear-gradient(#1a73e8, #7be4ee); transform-origin: top; }
 .ct-steps li b { display: block; font: 800 16px/1.3 Manrope, 'Noto Sans KR', sans-serif; color: #0f1a24; }
 .ct-steps li div span { display: block; margin-top: 4px; font: 400 14px/1.55 Inter, 'Noto Sans KR', sans-serif; color: #5b6e7f; }
 /* the flow (site.js initContactFlow): .is-pre = before it starts (dots hollow, line not drawn), .is-on = running; both off = finished */
@@ -1269,7 +1269,7 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ctf input:not([type="radio"]):not([type="checkbox"]), .ctf textarea { font-size: 16px; }
 .ctf .rq { color: #b42318; font-weight: 800; margin-left: 2px; }
 .ctf .op { font-style: normal; font-weight: 400; color: #5b6e7f; font-size: 13px; margin-left: 4px; }
-.ctf-prog { list-style: none; margin: 0 0 26px; padding: 0; display: flex; gap: 8px; }
+.ctf-prog { list-style: none; margin: 3px 0 26px; padding: 0; display: flex; gap: 8px; }   /* the 3px puts the bar's top edge level with the ink of the side card's title */
 .ctf-prog li { flex: 1; display: flex; flex-direction: column; gap: 8px; font: 600 14px Inter, 'Noto Sans KR', sans-serif; color: #66788a; }
 .ctf-prog i { display: block; height: 4px; border-radius: 2px; background: #e3e8ee; transition: background-color .25s; }
 .ctf-prog li.is-done i, .ctf-prog li.is-on i { background: #1a73e8; }
@@ -1277,7 +1277,7 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ctf-stage { display: grid; }
 .ctf-step { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 14px; visibility: hidden; }   /* stretches to the tallest step; the buttons sit at its foot */
 .ctf-step.is-current { visibility: visible; }
-.ctf-step h3 { margin: 0 0 6px; font: 800 22px/1.25 'Inter', 'Noto Sans KR', sans-serif; letter-spacing: -.01em; color: #151b2b; }   /* the same as the side cards' titles (.contact-card h2) */
+.ctf-step h3 { margin: 0 0 5.5px; font: 800 22px/1.25 'Inter', 'Noto Sans KR', sans-serif; letter-spacing: -.01em; color: #151b2b; }   /* the same as the side cards' titles (.contact-card h2) */
 .ctf-step h3:focus { outline: none; }
 .ctf-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .ctf-chip { position: relative; display: block !important; border: 1.5px solid #d5dbe2; border-radius: 14px; background: #fff; padding: 22px 20px 20px; cursor: pointer; transition: border-color .15s, box-shadow .15s, background-color .15s; }
@@ -1287,7 +1287,7 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ctf-chip:has(input:checked) { border-color: #1a73e8; background: #f4f8ff; box-shadow: 0 0 0 3px rgba(26, 115, 232, .14); }
 .ctf-chip:has(input:checked)::after { content: ''; position: absolute; top: 16px; right: 16px; width: 10px; height: 10px; border-radius: 50%; background: #1a73e8; }
 .ctf-chip:focus-within { outline: 3px solid #1765cc; outline-offset: 3px; }
-.ctf-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 8px; }   /* pinned to the card's foot: the same place on every step */
+.ctf-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; }   /* 14px step gap + 10px = 24px above the buttons, the same as the title's 24px above the first element */   /* pinned to the card's foot: the same place on every step */
 .ctf-nav .btn { flex: 0 0 auto; width: 128px; padding-inline: 0; }   /* the same width too (Next / Send / Back) */
 .ctf-ghost { background: #fff; color: #0f1a24; border: 1px solid #c3cdd8; }
 .ctf-ghost:hover { background: #f3f7fa; }
@@ -1319,4 +1319,4 @@ footer [data-i18n-html="footer_legal"] a:focus-visible { outline: 2px solid #176
 .ct-copied:empty { display: none; }
 @media (max-width: 479px) { .ct-list > div { grid-template-columns: 1fr; gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { .ct-copy { transition: none; } }
-.ct-sep { height: 1px; background: #e6ebf0; margin: 30px 0 28px; }   /* between the steps and the contact details in the one side card */
+.ct-sep { height: 1px; background: #e6ebf0; margin: 24px 0 22px; }   /* between the steps and the contact details in the one side card */
