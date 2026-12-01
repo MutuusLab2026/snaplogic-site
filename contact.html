@@ -58,9 +58,9 @@
           <!-- Three steps (site.js initContactPage): type -> contact -> message. The steps sit in one grid cell, so the card keeps the
                height of the tallest one; only .is-current shows. The next button checks its own step before moving on. -->
           <ol class="ctf-prog" data-i18n-aria="ct_prog" aria-label="진행 단계">
-            <li class="is-on" aria-current="step"><i></i><span data-i18n="ct_p1">문의 종류</span></li>
-            <li><i></i><span data-i18n="ct_p2">연락처</span></li>
-            <li><i></i><span data-i18n="ct_p3">문의 내용</span></li>
+            <li class="is-on" aria-current="step"><button class="ctf-prog-btn" type="button" data-goto="0"><i></i><span data-i18n="ct_p1">문의 종류</span></button></li>
+            <li><button class="ctf-prog-btn" type="button" data-goto="1"><i></i><span data-i18n="ct_p2">연락처</span></button></li>
+            <li><button class="ctf-prog-btn" type="button" data-goto="2"><i></i><span data-i18n="ct_p3">문의 내용</span></button></li>
           </ol>
           <div class="ctf-stage">
             <section class="ctf-step is-current" data-step="1">
