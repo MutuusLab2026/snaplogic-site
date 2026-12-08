@@ -318,6 +318,27 @@
     updateCtl();
   });
   bReplay.addEventListener('click', start);
+  /* Click or press-and-drag on the bar to jump to that moment. A jump while playing carries on from there; a jump while
+     paused stays paused; a jump to the very end ends it (the same as playing through). */
+  var seekTo = function (t) {
+    stop();
+    tPlay = t; render(t); setBar(t);
+    if (t >= END) { ended = true; ctl.classList.add('done'); updateCtl(); return; }
+    ended = false; ctl.classList.remove('done');
+    if (!paused) raf = requestAnimationFrame(function (now) { t0 = now - t * 1000; frame(now); });
+    updateCtl();
+  };
+  var track = bar.parentNode, dragging = false;
+  var fracAt = function (e) { var r = track.getBoundingClientRect(); return r.width ? Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * END : 0; };
+  track.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    dragging = true; if (track.setPointerCapture) track.setPointerCapture(e.pointerId);
+    seekTo(fracAt(e));
+  });
+  track.addEventListener('pointermove', function (e) { if (dragging) seekTo(fracAt(e)); });
+  var endDrag = function () { dragging = false; };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
   var btnsEl = ctl.querySelector('.story-btns'), cardCtl = null;
   function dock() {
     if (card && WIDE.matches) {

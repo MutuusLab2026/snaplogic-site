@@ -966,7 +966,8 @@ const Controller = {
   /* Contact page — inquiry form with a type (purchase / support / partnership / other), in three steps: type -> contact ->
      message. Only the current step shows (CSS .ctf-step.is-current); "Next" checks that step's own fields first (and, on the
      contact step, that the address is a business one), because wireForm checks the whole form only at the end and could not
-     point at a field in a hidden step. Enter on an earlier step means "Next", never "Send". */
+     point at a field in a hidden step. The step names at the top are buttons too: going back is free, going forward checks
+     every step in between. Enter on an earlier step means "Next", never "Send". */
   initContactPage() {
     const form = document.getElementById('contactPageForm');
     if (!form) return;
@@ -1009,9 +1010,21 @@ const Controller = {
         }
         return true;
       };
-      const next = () => { if (cur < steps.length - 1 && stepOk(cur)) show(cur + 1, true); };
-      const prev = () => { if (cur > 0) show(cur - 1, true); };
+      // Going back is always allowed. Going forward (Next, or a step name) checks each step on the way, the same way Next
+      // does: a step with a missing or wrong required field stops the trip there, with its warning, and nothing after it is shown.
+      const goTo = (n) => {
+        if (n < 0 || n >= steps.length || n === cur) return;
+        if (n < cur) { show(n, true); return; }
+        while (cur < n) {
+          if (!stepOk(cur)) return;
+          show(cur + 1, true);
+        }
+      };
+      const next = () => goTo(cur + 1);
+      const prev = () => goTo(cur - 1);
       form.addEventListener('click', (e) => {
+        const g = e.target.closest('[data-goto]');
+        if (g) { goTo(Number(g.dataset.goto)); return; }
         const b = e.target.closest('[data-ctf]');
         if (!b) return;
         if (b.dataset.ctf === 'next') next(); else prev();
