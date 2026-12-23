@@ -1,4 +1,4 @@
-/* Translations (ko / en / zh / ja) and the language switch, shared by every page. */
+/* Translations (ko / en / zh / ja / fr) and the language switch, shared by every page. */
 /* =============================================================
    I18N — Translations
    ============================================================= */
@@ -201,6 +201,7 @@ const i18n = {
     ag_run3: "핀 연결 실행 중",
     ag_done3: "핀 연결 실행 완료",
     ag_res3: "UH_BOX 핀 88",
+    chat_ai1_pin: "UH_BOX 핀 18",
     ag_run4: "DRC 24개 규칙 검증 중",
     ag_done4: "DRC 24개 규칙 검증 완료",
     ag_res4: "이상 없음",
@@ -448,6 +449,7 @@ const i18n = {
     ag_run3: "Connecting the pin",
     ag_done3: "Pin connection complete",
     ag_res3: "UH_BOX pin 88",
+    chat_ai1_pin: "UH_BOX pin 18",
     ag_run4: "Checking 24 DRC rules",
     ag_done4: "24 DRC rules checked",
     ag_res4: "No issues",
@@ -695,6 +697,7 @@ const i18n = {
     ag_run3: "正在执行引脚连接",
     ag_done3: "引脚连接完成",
     ag_res3: "UH_BOX 88号引脚",
+    chat_ai1_pin: "UH_BOX 18号引脚",
     ag_run4: "正在验证DRC 24条规则",
     ag_done4: "DRC 24条规则验证完成",
     ag_res4: "无异常",
@@ -943,6 +946,7 @@ const i18n = {
     ag_run3: "ピン接続を実行中",
     ag_done3: "ピン接続完了",
     ag_res3: "UH_BOX 88番ピン",
+    chat_ai1_pin: "UH_BOX 18番ピン",
     ag_run4: "DRC 24ルールを検証中",
     ag_done4: "DRC 24ルール検証完了",
     ag_res4: "問題なし",
@@ -990,6 +994,252 @@ const i18n = {
     ent_sub_library_desc: "標準化されたライブラリをユーザーごとにカスタマイズし、フィールド別属性を指定。アドバンスドモジュールにも対応。",
     ent_sub_migration: "データ移行",
     ent_sub_migration_desc: "既存の設計データをそのまま移行。Excel/CSV、Harness Code、DBなど多彩なマイグレーションをサポート。",
+  },
+  /* French (2026-12-23, for France, formal "vous"): \u00a0 is the no-break space French puts before : ; ! ? and inside « ». */
+  fr: {
+    // Nav
+    nav_product: "Produit",
+    nav_workflow: "Processus",
+    nav_ai: "IA",
+    nav_gallery: "Galerie",
+    nav_integrations: "Intégrations",
+    nav_demo: "Nous contacter",
+    skip_link: "Aller au contenu principal",
+
+    // Hero
+    hero_badge: "Disponible — VegaFencer Logic v1.0",
+    hero_cta_video: '<span class="material-symbols-outlined text-base align-middle mr-1" style="font-size:18px">play_circle</span> Voir la vidéo',
+
+    // Core Modules
+    modules_label: "CORE MODULES",
+    modules_title: "De la conception à la vérification et à la collaboration, tout est relié sur une seule plateforme.",
+    modules_desc: "Schémas électriques, contrôle de l'alimentation et des règles, travail d'équipe et CAO\u00a03D\u00a0: tout est relié.",
+    hcta1_title: "Adoptez la nouvelle référence de la conception E/E avec VegaFencer.",
+    hcta1_lead: "Consultez nos offres et échangez avec nous pour trouver la configuration VegaFencer adaptée à votre environnement de conception.",
+    hcta1_pricing: "Voir les offres",
+    hcta1_contact: "Nous interroger",
+    hcta2_title: "Choisissez l'offre adaptée<br class=\"pl-br\"> à votre équipe.",
+    pl_help: "Besoin d'aide pour choisir une offre\u00a0?",
+    pl_pro_for: "Pour les concepteurs individuels et les petites équipes",
+    pl_inc: "Inclus",
+    pl_pro_1: "3 modules de conception",
+    pl_pro_2: "Modules de vérification et de gestion",
+    pl_pro_3: "AI Assistant",
+    pl_ent_for: "Pour toute l'organisation, serveur sur site",
+    pl_ent_inc: "Tout Professional, plus",
+    pl_ent_1: "Multiuser Environment",
+    pl_ent_2: "Droits d'accès et verrouillage par broche",
+    pl_ent_3: "LLM interne et migration de données",
+    hcta2_more: "Voir le détail des offres",
+    mod_logic_title: "Logic",
+    mod_logic_desc: "Définissez les connexions broche par broche et détectez aussitôt les erreurs électriques.",
+    mod_logic_sub: "Connexions et contrôles par broche",   // phones only, short line under the name
+    zoom_int: "Agrandir l'écran Integrator",   // key feature screen: opens the lightbox (site.js initShotZoom)
+    zoom_hd: "Agrandir l'écran Harness",
+    mod_integrator_title: "Integrator",
+    mod_integrator_desc: "Synchronisez les schémas avec les torons 3D et vérifiez la topologie.",
+    mod_integrator_sub: "Schémas et torons 3D synchronisés",   // phones only, short line under the name
+    mod_harness_title: "Harness",
+    mod_harness_desc: "Générez automatiquement les plans de faisceaux, avec listes de fils et diamètres de torons.",
+    mod_harness_sub: "Plans de faisceaux automatiques",   // phones only, short line under the name
+    mod_variant_title: "Variant / Option Configuration",
+    mod_variant_desc: "Affichez uniquement la version voulue, par variante, option et configuration.",
+    mod_variant_sub: "Configurations par variante et option",   // phones only, short line under the name
+
+    // Feature: Logic
+    feat_logic_label: "VEGAFENCER LOGIC",
+    feat_logic_title: "La source de vérité de l'intention électrique",
+    feat_logic_desc: "Logic a pour rôle de définir clairement l'intention de conception électrique du système.",
+    feat_logic_c1: "Définition des connexions électriques — de quelle broche d'équipement part chaque signal, et vers où",
+    feat_logic_c2: "Représentation fonctionnelle — le comportement du système exprimé par les schémas",
+    feat_logic_c3: "Règles de conception et contraintes électriques — tension, courant, types de signaux",
+    feat_logic_c4: "Données de référence uniques — une source fiable pour la conception des faisceaux",
+
+    // Feature: Integrator
+    feat_int_label: "VEGAFENCER INTEGRATOR",
+    feat_int_title: "Synchroniser la conception logique et les torons 3D",
+    feat_int_desc: "Reliez les schémas à la géométrie 3D réelle des torons pour garder des données cohérentes entre les deux domaines.",
+    feat_int_c1: "Intégration des données logiques — schémas, définition des nets, équipements et broches",
+    feat_int_c2: "Données de base du faisceau — cheminement des fils, composition des torons, épissures",
+    feat_int_c3: "Modifications et cohérence des données — vérification entre schémas et faisceaux",
+    feat_int_c4: "Filtrage de la topologie par configuration",
+
+    // Feature: Harness
+    feat_harness_label: "VEGAFENCER HARNESS DRAWING",
+    feat_harness_title: "Génération automatique des plans détaillés de faisceaux",
+    feat_harness_desc: "Générez et gérez des plans détaillés à partir des connexions logiques, de la topologie Integrator et des données de faisceau.",
+    feat_harness_c1: "Génération et visualisation des plans de faisceaux",
+    feat_harness_c2: "Symboles de connecteurs, longueurs de torons, tableaux de fils",
+    feat_harness_c3: "Calcul du diamètre des torons et suivi du trajet des fils",
+    feat_harness_c4: "Filtrage du plan par variante et option",
+
+    // Feature: Variant
+    feat_variant_label: "VARIANT / DRC / BOM",
+    feat_variant_title: "Gestion des configurations et contrôle qualité",
+    feat_variant_desc: "Assurez la qualité de la conception grâce au filtrage des schémas par variante, option et configuration véhicule, et à 24 règles DRC.",
+    feat_variant_c1: "Variantes et options définies par niveau de faisceau",
+    feat_variant_c2: "Vehicle Configuration — gestion des combinaisons de faisceaux",
+    feat_variant_c3: "DRC — Connectivity (6), Consistency (13), Naming (5)",
+    feat_variant_c4: "Rapport BOM — liste de fils, liste de connecteurs",
+
+    // Workflow
+    wf_label: "DESIGN WORKFLOW",
+    wf_title: "De la conception à la production, un seul flux.",
+    wf_desc: "Les données de chaque étape passent automatiquement à la suivante\u00a0: la conception reste cohérente, sans conversion manuelle.",
+    wf_step1_title: "Conception des circuits",
+    wf_step1_desc: "Intention électrique et structure <br class=\"wf-br\">fonctionnelle définies dans Logic.",
+    wf_step2_title: "Intégration topologique",
+    wf_step2_desc: "Integrator applique le schéma logique <br class=\"wf-br\">à la topologie du véhicule.",
+    wf_step3_title: "Plan de faisceau",
+    wf_step3_desc: "Plans détaillés et listes de fils <br class=\"wf-br\">générés automatiquement.",
+    wf_step4_title: "Vérification et sortie",
+    wf_step4_desc: "Contrôle de 24 règles DRC, <br class=\"wf-br\">puis édition du rapport BOM.",
+
+    // AI
+    ai_label: "AI ASSISTANT",
+    ai_title: "Explorez vos conceptions en langage naturel",
+    ai_desc: "Un assistant IA fondé sur MCP<span class=\"ai-mcp\"> (Model Context Protocol)</span> accède aux données de conception et répond aussitôt, même aux requêtes complexes.",
+    ai_c1: "Informations sur les fils en un instant — section, couleur, matériau, trajet",
+    ai_c2: "Analyse automatique des fils connectés et non connectés par connecteur",
+    ai_c3: "Détection anticipée des erreurs et propositions de correction",
+    ai_c4: "Intégration de l'API OpenAI — remplaçable par un LLM interne",
+    chat_title: "VegaFencer AI",
+    chat_status: "MCP connecté",
+    chat_user1: "Affiche les informations du fil BA91.",
+    chat_ai1: 'Le fil BA91 a une section de <code class="bg-primary-container/10 px-1.5 py-0.5 rounded text-primary-container font-label text-xs">0.5mm\u00b2</code>, sa couleur est <code class="bg-primary-container/10 px-1.5 py-0.5 rounded text-primary-container font-label text-xs">Green(G)</code> et son matériau <code class="bg-primary-container/10 px-1.5 py-0.5 rounded text-primary-container font-label text-xs">AVSS</code>.',
+    chat_ai1_from: "De",
+    chat_ai1_to: "Vers",
+    chat_user2: 'Affiche les fils reliés à UH_BOX<br>et indique ceux qui ne sont pas connectés.',
+    chat_ai2: 'Fils connectés à UH_BOX\u00a0: <code class="bg-primary-container/10 px-1.5 py-0.5 rounded text-primary-container font-label text-xs">12</code> confirmés.<br>Fils non connectés\u00a0: <code class="bg-error/10 px-1.5 py-0.5 rounded text-error font-label text-xs">3</code> trouvés<br>— BA95, BA97, BC01.',
+    chat_btn_drc: "Ajouter au rapport DRC",
+    chat_btn_detail: "Voir le détail",
+
+    // Stats
+    stats_label: "IMPACT",
+    stats_lead: "La <span class=\"kf-hl\">différence</span> <b class=\"kf-name\">VegaFencer</b>, en chiffres.",
+    stat1: "Temps d'étude<br class=\"kf-br\"> en moins",
+    stat3: "Cohérence<br class=\"kf-br\"> des données",
+    stat4: "Conversion<br class=\"kf-br\"> manuelle",
+    stat5: "Coût annuel<br class=\"kf-br\"> de licence",
+    stats_note: "*Par rapport au prix public annuel moyen par utilisateur de trois outils de conception E/E comparables, en ○ 2026.",
+
+    // Gallery
+    gallery_tagline: "Découvrez les dix modules sur leurs écrans réels.",
+    gallery_desc: "Les écrans de tout le processus de conception des faisceaux. Cliquez sur un écran pour l'agrandir.",
+    gallery_prev: "Écrans précédents", gallery_next: "Écrans suivants",
+
+    // Integrations
+    int_label: "ECOSYSTEM",
+    int_title: "Relié sans rupture à vos outils existants",
+    int_desc: "De la gestion de versions Git aux passerelles CAO, conservez les méthodes de travail de votre équipe.",
+    int_git_desc: "Gestion de versions et collaboration",
+    int_dxf_desc: "Import de formats CAO",
+    int_ai_desc: "Protocole d'intégration LLM",
+    int_jira_desc: "Gestion de projet",
+    int_cad_desc: "Passerelle CAO 3D",
+    int_available: "Disponible",
+    int_coming: "Bientôt disponible",
+
+    // CTA
+    cta_badge: "Enterprise Ready",
+    cta_title: 'Prêts à <em>transformer</em> votre<br>conception E/E\u00a0?',
+    cta_subtitle: "<span class=\"cta3-lead1\">Demandez un échange avec notre équipe et découvrez une solution sur mesure.<br class=\"cta3-br\"> </span>Nos ingénieurs analysent votre processus de conception E/E<br class=\"cta3-br\"> et vous proposent le flux de travail optimal.",
+    cta_email_label: "E-mail professionnel",
+    cta_next: "Un ingénieur vous répondra par e-mail sous 3 jours ouvrés.",
+    cta_placeholder: "Votre e-mail professionnel",
+    cta_submit: 'Nous interroger &rarr;',
+    cta_success: "Merci\u00a0! Nous vous contacterons rapidement.",
+    cta_sending: "Envoi en cours...",
+    cta_error: "L'envoi a échoué. Veuillez réessayer.",
+    cta_business_only: "Veuillez saisir un e-mail professionnel. (Pas d'adresse personnelle de type Gmail)",
+    consent_label: "J'accepte la collecte et l'utilisation de mes données personnelles. (Obligatoire)",
+    consent_required: "Veuillez accepter la collecte et l'utilisation de vos données personnelles.",
+
+    // Footer
+    footer_tagline: "De l'architecture à la production en série.<br>Logiciel de conception d'architectures E/E et de faisceaux électriques automobiles.",
+    footer_platform: "Plateforme",
+    footer_resources: "Ressources",
+    footer_company: "Entreprise",
+    footer_gallery: "Galerie",
+    footer_workflow: "Processus",
+    footer_integrations: "Intégrations",
+    footer_about: "À propos",
+    footer_contact: "Contact",
+    contact_title: "Nous contacter",
+    contact_name: "Nom",
+    contact_company: "Entreprise",
+    contact_email: "E-mail",
+    contact_message: "Message",
+    contact_submit: "Envoyer",
+    contact_success: "Merci\u00a0! Nous vous répondrons rapidement.",
+    contact_error: "L'envoi a échoué. Veuillez réessayer.",
+    footer_copy: "&copy; 2026 VegaFencer. Tous droits réservés.",
+    footer_legal: "<a href=\"privacy\">Confidentialité</a> &middot; Conditions &middot; Sécurité",
+    ai_tab_chat: "AI Chat — Questions",
+    ai_tab_agent: "AI Agent — Automatisation",
+    ai_tab_shot: "Capture d'écran",
+    agent_title: "VegaFencer Agent",
+    agent_status: "Automatisation en cours",
+    agent_task: "Connecte un fil à la broche 2 du connecteur C29 et lance le DRC.",
+    agent_step1: "Recherche de fils candidats — 3 trouvés",
+    agent_step2: "Trajet optimal sélectionné (AVSS 0.5mm²)",
+    agent_step3: "Connexion de la broche — UH_BOX, broche 88",
+    agent_step4: "24 règles DRC vérifiées — aucun problème",
+    ag_run1: "Recherche de fils candidats",
+    ag_done1: "Fils candidats trouvés — 3",
+    ag_run2: "Définition du trajet optimal",
+    ag_done2: "Trajet optimal défini",
+    ag_run3: "Connexion de la broche",
+    ag_done3: "Broche connectée",
+    ag_res3: "UH_BOX, broche 88",
+    chat_ai1_pin: "UH_BOX, broche 18",
+    ag_run4: "Contrôle des 24 règles DRC",
+    ag_done4: "24 règles DRC contrôlées",
+    ag_res4: "Aucun problème",
+    mod_bridge_title: "3D CAD Bridge",
+    mod_bridge_desc: "Échangez listes de fils et longueurs de torons dans les deux sens avec CATIA V5 et NX.",
+    mod_bridge_sub: "Échanges avec CATIA V5 et NX",   // phones only, short line under the name
+    mod_library_title: "Library / Symbol Editor",
+    mod_library_desc: "Adaptez la bibliothèque standard à chaque utilisateur et définissez les propriétés champ par champ.",
+    mod_library_sub: "Bibliothèques personnalisables",   // phones only, short line under the name
+    mod_grp1: "Conception",
+    mod_grp2: "Vérification · Gestion",
+    mod_grp3: "Collaboration · Intégration",
+    mod_power_title: "Power Check",
+    mod_power_desc: "Contrôlez la capacité électrique du circuit d'après les rôles (source, fusible, charge, masse) et les courants.",
+    mod_power_sub: "Alimentation, fusibles et charges",   // phones only, short line under the name
+    mod_multiuser_title: "Multiuser Environment",
+    mod_multiuser_desc: "Concevez ensemble en mode Server/Client, avec droits par utilisateur et verrouillage automatique des plans ouverts.",
+    mod_multiuser_sub: "Conception simultanée et droits",   // phones only, short line under the name
+    mod_ai_title: "AI Assistant",
+    mod_ai_desc: "Un assistant fondé sur MCP\u00a0: consultez et modifiez les données de conception en langage naturel.",
+    mod_ai_sub: "Vos données en langage naturel",   // phones only, short line under the name
+    mod_drc_title: "DRC / BOM",
+    mod_drc_desc: "Repérez les erreurs de conception avec 24 règles DRC et exportez la BOM des fils et connecteurs.",
+    mod_drc_sub: "24 règles de contrôle et export BOM",   // phones only, short line under the name
+    feat_bridge_label: "VEGAFENCER BRIDGE",
+    feat_bridge_title: "Interopérabilité bidirectionnelle avec la CAO 3D",
+    feat_bridge_desc: "L'interopérabilité avec CATIA V5 de Dassault Systèmes et Siemens NX assure la cohérence des données entre des environnements de conception différents.",
+    feat_bridge_c1: "Échange bidirectionnel des listes de fils, des torons et de leurs longueurs",
+    feat_bridge_c2: "Moins d'erreurs grâce au report exact des modifications",
+    feat_bridge_c3: "Lien renforcé entre cheminement physique et câblage logique",
+    feat_bridge_c4: "Moins d'erreurs en fabrication, données cohérentes sur tout le cycle de vie",
+    story_tagline: "Véga, la référence de l'éclat des étoiles.",
+    story_body1: "VegaFencer tire son nom de Véga, une étoile de la constellation de la Lyre. Les astronomes ont longtemps mesuré l'éclat des autres étoiles par rapport à celui de Véga.",
+    story_body2: "VegaFencer veut être ce point de référence pour la conception E/E. De l'intention électrique du schéma à la forme physique du plan de faisceau, toutes les données de conception sont reliées et vérifiées selon une seule et même référence.",
+    story_body3: "Quand la référence est stable, la direction devient claire. VegaFencer est la boussole qui empêche votre conception de s'en écarter.",
+    ent_label: "ENTERPRISE READY",
+    ent_title: "Un environnement où toute l'équipe conçoit ensemble",
+    ent_desc: "Collaboration en temps réel sur une architecture multi-utilisateur Server/Client, avec bibliothèques standard partagées et migration des données de vos anciens systèmes.",
+    ent_sub_collab: "Collaboration multi-utilisateur Server / Client",
+    ent_c1: "Rôles et paramètres — droits d'accès imposés au niveau du projet",
+    ent_c2: "Verrouillage des schémas en temps réel, fils inter-folios, temps de travail partagé",
+    ent_c3: "Verrouillage par broche des connecteurs partagés — aucune double utilisation",
+    ent_c4: "Serveur PostgreSQL + ASP.NET Core — Windows/Linux, Docker",
+    ent_sub_library: "Library Symbol Editor",
+    ent_sub_library_desc: "Standardisez les bibliothèques, adaptez-les à chaque utilisateur et définissez les attributs champ par champ, modules avancés compris.",
+    ent_sub_migration: "Data Migration",
+    ent_sub_migration_desc: "Reprenez vos données de conception telles quelles. Excel/CSV, Harness Code, bases de données, etc.",
   },
 };
 
@@ -1077,6 +1327,27 @@ Object.assign(i18n.ja, {
   video_title: "製品動画", video_soon: "製品動画は現在準備中です。",
   pricing_label: "PRICING", pricing_title: "料金プラン", pricing_desc: "料金プランは近日公開予定です。お問い合わせいただければ、ご要件に合わせてご案内します。",
   plan_tbd: "準備中", plan_price_ask: "価格はお問い合わせ", plan_contact: "購入のお問い合わせ"
+});
+Object.assign(i18n.fr, {
+  menu_modules: "Modules", menu_platform: "Plateforme",
+  form_fallback: "Vous pouvez aussi nous écrire directement\u00a0:",
+  nav_resources: "Ressources", nav_contact: "Contact",
+  res_title: "Ressources", res_desc: "Écrans, vidéos et documents VegaFencer réunis au même endroit.",
+  sub_screens: "Écrans du produit", sub_videos: "Vidéos",
+  ct_type_purchase: "Achat", ct_type_support: "Support technique", ct_type_partner: "Partenariat", ct_type_other: "Autre",
+  ct_phone_n: "Téléphone", ct_send: "Envoyer",
+  ct_info: "Coordonnées", ct_email: "E-mail", ct_tel: "Téléphone", ct_address: "Adresse",
+  ct_company: "Informations sur l'entreprise", ct_name: "Raison sociale", ct_ceo: "Représentant", ct_bizno: "N° d'enregistrement de l'entreprise", ct_ecom: "N° de déclaration de vente en ligne", ct_tbd: "À venir",
+  ct_email_hint: "Veuillez utiliser un e-mail professionnel. Les adresses personnelles (Gmail, etc.) ne sont pas acceptées.",
+  ct_copy: "Copier l'adresse e-mail", ct_copied: "Copié",
+  ct_prog: "Progression", ct_p1: "Type", ct_p2: "Coordonnées", ct_p3: "Message", ct_q1: "Quel est l'objet de votre demande\u00a0?", ct_q2: "Comment pouvons-nous vous joindre\u00a0?", ct_q3: "Laissez-nous votre message", ct_td_purchase: "Configuration et conditions d'achat", ct_td_support: "Problèmes d'utilisation et réglages", ct_td_partner: "Partenariat et intégration", ct_td_other: "Toute autre demande", ct_btn_prev: "Retour", ct_btn_next: "Suivant", ct_optional: "(facultatif)", ct_required: "* Champs obligatoires",
+  ct_tagline: "Achat, support technique, partenariat ou autre question\u00a0: écrivez-nous.", ct_lead: "Un ingénieur étudiera votre message et vous répondra.",
+  ct_next: "Déroulement", ct_s1: "Réception de la demande", ct_s1d: "Un ingénieur prend connaissance de votre message.", ct_s2: "Réponse d'un ingénieur", ct_s2d: "Un ingénieur vous répond par e-mail sous 3 jours ouvrés.", ct_s3: "Analyse et proposition", ct_s3d: "Nous analysons votre environnement de conception E/E et vous proposons une configuration adaptée.",
+  nav_pricing: "Tarifs",
+  sub_modules: "Modules principaux", sub_workflow: "Processus", sub_ai: "Assistant IA", sub_integrations: "Intégrations", sub_team: "Collaboration",
+  video_title: "Vidéos du produit", video_soon: "Les vidéos du produit arrivent bientôt.",
+  pricing_label: "PRICING", pricing_title: "Offres et tarifs", pricing_desc: "Les tarifs seront bientôt publiés. Contactez-nous pour une proposition adaptée à vos besoins.",
+  plan_tbd: "À venir", plan_price_ask: "Tarif sur demande", plan_contact: "Nous contacter"
 });
 
 /* Product page, Logic section (from the 2026-11 product deck). The home page keeps its own feat_logic_* text. */
@@ -1197,6 +1468,35 @@ Object.assign(i18n.ja, {
   hd_r3_t: "バンドル径の計算とワイヤ経路の追跡",
   hd_r4_t: "Variant\u2060・Option\u2060ごとのレイアウトフィルタリング",
 });
+Object.assign(i18n.fr, {
+  ui_title: "Trois modules, une seule disposition d'écran",
+  ui_desc: "Les modules Logic, Integrator et Harness de VegaFencer offrent une disposition d'écran pensée pour les ingénieurs E/E.<br>Survolez l'écran pour découvrir chaque zone.",
+  lg_label: "VEGAFENCER LOGIC",
+  lg_title: "La source de vérité de l'intention électrique",
+  lg_lead: "Logic définit les relations entre les composants d'un système. <br>L'intention électrique y est gérée en un seul endroit.",
+  lg_r1_t: "Définition des connexions électriques",
+  lg_r2_t: "Représentation fonctionnelle",
+  lg_r3_t: "Règles de conception et contraintes électriques",
+  lg_r4_t: "Données de référence uniques",
+  lg_a1_t: "Ruban", lg_a1_d: "Commandes regroupées par onglet",
+  lg_a2_t: "Arborescence projet / symboles", lg_a2_d: "Schémas et symboles de la bibliothèque",
+  lg_a3_t: "Arborescence objets / partage", lg_a3_d: "Recherche d'objets et gestion des objets partagés",
+  lg_a4_t: "Éditeur", lg_a4_d: "Tracé des schémas et édition des connexions",
+  lg_a5_t: "Messages", lg_a5_d: "Résultats DRC, recherches et chat IA",
+  lg_a6_t: "Propriétés", lg_a6_d: "Référence, fournisseur, etc.",
+  in_title: "Conception logique et torons 3D synchronisés",
+  in_lead: "Integrator relie le schéma au cheminement réel des torons. <br>Les deux restent cohérents et chaque modification est reportée.",
+  in_r1_t: "Intégration des données de conception logique",
+  in_r2_t: "Cheminement des fils et composition des torons",
+  in_r3_t: "Calcul du diamètre et de la longueur des torons",
+  in_r4_t: "Contrôle de cohérence entre schéma et faisceau",
+  hd_title: "Plans de faisceaux détaillés automatiques",
+  hd_lead: "Harness crée des plans détaillés depuis Logic et Integrator. <br>Connecteurs, longueurs de torons et listes de fils sur un même plan.",
+  hd_r1_t: "Création et visualisation des plans de faisceaux",
+  hd_r2_t: "Symboles de connecteurs et tableaux de fils",
+  hd_r3_t: "Calcul du diamètre des torons et suivi des fils",
+  hd_r4_t: "Filtrage du plan par variante et option",
+});
 
 /* Home: Explore the Workspace tagline (the title itself stays in English in every language). */
 Object.assign(i18n.ko, {
@@ -1210,6 +1510,9 @@ Object.assign(i18n.zh, {
 });
 Object.assign(i18n.ja, {
   tour_tagline: "回路図からハーネス図面まで、統合 E/E\u2060エンジニアリングプラットフォーム",
+});
+Object.assign(i18n.fr, {
+  tour_tagline: "Des schémas aux plans de faisceaux, une plateforme d'ingénierie E/E intégrée",
 });
 
 /* Home hero, hero motion labels and the product page's drawing captions (fig_*). Used by engineering.js. */
@@ -1265,6 +1568,19 @@ Object.assign(i18n.ja, {
   motion_interface_desc: '回路設計、トポロジー統合、ハーネス図面、検証まで。実際の製品画面でつながるワークフローをご覧ください。',
   fig_logic: 'ピン単位の接続意図と信号タイプ', fig_int: '回路ネットとトポロジーセグメントの同期', fig_harness: 'バンドル長・径を自動算出', fig_drc: '24\u2060のDRCルールを一括検証'
 });
+Object.assign(i18n.fr, {
+  hero_title: 'Chaque connexion.<br>Conçue avec intention.',
+  hero_subtitle: "De l'intention électrique au faisceau physique. VegaFencer relie toute votre architecture E/E véhicule par un modèle de données unique et cohérent.",
+  hero_cta_demo: 'Demander une démo',
+  motion_kicker: 'VegaFencer / Ingénierie E/E automobile', motion_explore: 'Découvrir le processus',
+  motion_drawing: 'Architecture E/E · concept', motion_pause: "Suspendre l'animation", motion_resume: "Lancer l'animation", motion_static: 'Animations réduites',
+  motion_model: 'Des connexions logiques au câblage physique', motion_concept: 'Visualisation du concept',
+  motion_power: "Distribution d'énergie", motion_data: 'Liaison de données', motion_control: 'Signal de commande', motion_scroll: 'Découvrir la plateforme',
+  motion_interface_label: 'Au cœur de VegaFencer', motion_interface_title: 'Une ingénierie complexe.<br>Un espace de travail clair.',
+  motion_interface_desc: "Conception des circuits, intégration de la topologie, plans de faisceaux et vérification\u00a0: découvrez le flux complet dans l'interface réelle du produit.",
+  fig_logic: 'Connexions par broche et types de signaux', fig_int: 'Nets et segments de topologie synchronisés',
+  fig_harness: 'Longueurs et diamètres de torons calculés', fig_drc: '24 règles DRC contrôlées en une passe',
+});
 
 /* About page: Brand Story label under the Vega star (story.js). */
 Object.assign(i18n.ko, {
@@ -1287,12 +1603,18 @@ Object.assign(i18n.ja, {
   story_aria: 'アニメーション：航海士のコンパスが指す星ベガがVegaFencerのロゴに変わり、Install・Logic・Library・Symbolの4つのロゴに広がります',
   story_pause: "一時停止", story_play: "再生", story_replay: "もう一度見る",
 });
+Object.assign(i18n.fr, {
+  story_vega_sub: 'α Lyrae', story_vega_line: "Étoile de référence",
+  story_aria: "Animation\u00a0: Véga, l'étoile que désigne la boussole du navigateur, devient le logo VegaFencer puis se déploie en quatre logos, Install, Logic, Library et Symbol",
+  story_pause: 'Pause', story_play: 'Lecture', story_replay: 'Revoir',
+});
 
 /* About page (about.html) and its menu tab. */
 Object.assign(i18n.ko, { nav_about: '회사 소개', about_title: '회사 소개', about_desc: 'VegaFencer라는 이름에 담긴 이야기와 회사 정보를 소개합니다.' });
 Object.assign(i18n.en, { nav_about: 'About', about_title: 'About', about_desc: 'The story behind the name VegaFencer, and our company details.' });
 Object.assign(i18n.zh, { nav_about: '关于我们', about_title: '关于我们', about_desc: '介绍VegaFencer名字背后的故事与公司信息。' });
 Object.assign(i18n.ja, { nav_about: '会社概要', about_title: '会社概要', about_desc: 'VegaFencer\u2060という名前に込めた思いと会社情報をご紹介します。' });
+Object.assign(i18n.fr, { nav_about: 'À propos', about_title: 'À propos', about_desc: "L'histoire du nom VegaFencer et les informations sur notre entreprise." });
 
 /* Home: Explore the Workspace (index.html #gallery, assets/gallery.js). */
 Object.assign(i18n.ko, {
@@ -1347,12 +1669,25 @@ Object.assign(i18n.ja, {
   gal_track: '製品画面（左右の矢印キーで切り替え）',
   gal_pause: '自動再生を停止', gal_play: '自動再生を開始', gal_dot: '画面{n}'
 });
+Object.assign(i18n.fr, {
+  tour_lead: 'Découvrez par vous-même les écrans réels de VegaFencer.',
+  gal_logic: 'Définissez les connexions broche par broche dans le schéma et détectez aussitôt les erreurs électriques.',
+  gal_integrator: 'Reliez la conception des circuits à la topologie du véhicule et au cheminement des torons 3D.',
+  gal_harness: 'Calculez longueurs et diamètres des torons pour produire plans de faisceaux et listes de fils.',
+  gal_power: 'Attribuez les rôles (source, fusible, charge, masse) et les courants pour contrôler la capacité électrique du circuit.',
+  gal_multiuser: "Gérez les droits de chaque utilisateur sur le serveur\u00a0; les plans en cours d'édition par un autre se verrouillent automatiquement.",
+  gal_more: 'En savoir plus',
+  gal_prev: 'Écran précédent', gal_next: 'Écran suivant',
+  gal_track: 'Écrans du produit\u00a0; utilisez les flèches gauche et droite',
+  gal_pause: 'Arrêter le défilement', gal_play: 'Lancer le défilement', gal_dot: 'Écran {n}',
+});
 
 /* Home hero (index.html #hero). The product name and the English category line are not translated. */
 Object.assign(i18n.ko, { hero_sub: 'VegaFencer는 물리 레이아웃과 설계 의도를 하나로 맞춰, 설계부터 구현까지 신뢰할 수 있는 연결을 완성합니다.', hero_btn_product: '제품 살펴보기', hero_btn_contact: '문의하기' });
 Object.assign(i18n.en, { hero_sub: 'VegaFencer brings the physical layout and the design intent together, so every connection holds from design through to build.', hero_btn_product: 'Explore the product', hero_btn_contact: 'Contact us' });
 Object.assign(i18n.zh, { hero_sub: 'VegaFencer将物理布局与设计意图统一起来，从设计到实施，打造值得信赖的连接。', hero_btn_product: '了解产品', hero_btn_contact: '联系我们' });
 Object.assign(i18n.ja, { hero_sub: 'VegaFencer\u2060は、物理レイアウトと設計意図をひとつにそろえ、設計から実装まで信頼できる接続を実現します。', hero_btn_product: '製品を見る', hero_btn_contact: 'お問い合わせ' });
+Object.assign(i18n.fr, { hero_sub: "VegaFencer réunit l'implantation physique et l'intention de conception, pour des connexions fiables de l'étude à la réalisation.", hero_btn_product: 'Découvrir le produit', hero_btn_contact: 'Nous contacter' });
 
 /* =============================================================
    switchLanguage — Update all translatable elements
@@ -1507,6 +1842,31 @@ Object.assign(i18n.ja, {
   lb_r4: "既存ライブラリへの部品追加移行",
   mu_lead: "Server/Client 環境で、複数のユーザーが同時に設計できます。<br>編集中の図面と共有コネクタのピンは、リアルタイムでロックされます。",
 });
+Object.assign(i18n.fr, {
+  drc_title: "Contrôle des règles de conception et rapports BOM",
+  drc_lead: "Le DRC repère liaisons manquantes et incohérences selon 24 règles. <br>Les rapports BOM listent fils et connecteurs pour chaque configuration.",
+  drc_r1: "Connectivity — connexions ouvertes et objets non reliés",
+  drc_r2: "Consistency — références, codes faisceau et options",
+  drc_r3: "Naming — fils, connecteurs et équipements sans nom",
+  drc_r4: "Listes de fils et de connecteurs par variante, option et configuration",
+  pw_title: "Calibre des fusibles et chute de tension",
+  pw_lead: "Power Check suit chaque circuit de l'alimentation à la masse. <br>Il vérifie fusibles et chute de tension selon la longueur des torons.",
+  pw_r1: "Suivi des circuits, de l'alimentation à la masse, par listes de fils et de nets",
+  pw_r2: "Types de charge et courants définis en une seule fois",
+  pw_r3: "Courant admissible (ampacity) ajusté au nombre de fils du toron",
+  pw_r4: "Justification des résultats et suivi du circuit dans la fenêtre de messages DRC",
+  va_title: "Configurations par variante et option",
+  va_lead: "Définissez variantes et options par faisceau, puis combinez par véhicule. <br>Seule la configuration choisie s'affiche, issue du modèle worst-case.",
+  va_r3: "Schémas et topologie filtrés selon la configuration choisie",
+  va_r4: "Rapports BOM et Power Check par configuration",
+  lb_title: "Bibliothèques standard et symboles partagés",
+  lb_lead: "Bibliothèques et symboles standard sont partagés sur le serveur. <br>Seuls les utilisateurs ayant le rôle Librarian peuvent les modifier.",
+  lb_r1: "Attributs des broches et des alvéoles",
+  lb_r2: "Import DXF/DWG",
+  lb_r3: "Recherche de symboles sur le serveur",
+  lb_r4: "Migration par ajout de pièces à une bibliothèque existante",
+  mu_lead: "Plusieurs utilisateurs conçoivent ensemble le même projet sur un serveur. <br>Schémas ouverts et broches partagées se verrouillent en temps réel.",
+});
 
 /* Module screens open large on click (site.js initShotZoom), 2026-11-28 */
 Object.assign(i18n.ko, {
@@ -1549,12 +1909,23 @@ Object.assign(i18n.ja, {
   zoom_bridge: "3D CAD Bridge\u2060の画面を拡大",
   zoom_drc: "DRC / BOM\u2060の画面を拡大",
 });
+Object.assign(i18n.fr, {
+  zoom_logic: "Agrandir l'écran Logic",
+  zoom_power: "Agrandir l'écran Power Check",
+  zoom_variant: "Agrandir l'écran Variant / Option Configuration",
+  zoom_library: "Agrandir l'écran Library / Symbol Editor",
+  zoom_ai: "Agrandir l'écran AI Assistant",
+  zoom_multi: "Agrandir l'écran Multiuser Environment",
+  zoom_bridge: "Agrandir l'écran 3D CAD Bridge",
+  zoom_drc: "Agrandir l'écran DRC / BOM",
+});
 
 /* Product page: floating section menu (site.js initSideNav) */
 i18n.ko.sidenav_label = "제품 페이지 섹션";
 i18n.en.sidenav_label = "Product page sections";
 i18n.zh.sidenav_label = "产品页面章节";
 i18n.ja.sidenav_label = "製品ページのセクション";
+i18n.fr.sidenav_label = "Sections de la page produit";
 
 /* Notice on personal information (privacy.html) and the consent line's link to it, 2026-11-28 */
 Object.assign(i18n.ko, {
@@ -1592,4 +1963,13 @@ Object.assign(i18n.ja, {
   priv_s2_t: "利用目的", priv_s2_d: "お問い合わせへの対応とご連絡。",
   priv_s3_t: "海外サーバーを経由した送信", priv_s3_d: "入力された情報は、フォーム送信サービス Formspree（米国）のサーバーを経由して担当者に届けられます。",
   priv_s4_t: "同意", priv_s4_d: "お問い合わせの受け付けには同意が必要です。同意いただけない場合、フォームは送信できません。",
+});
+Object.assign(i18n.fr, {
+  consent_more: "En savoir plus",
+  priv_title: "Informations sur les données personnelles",
+  priv_lead: "Les informations saisies dans les formulaires de contact du site VegaFencer sont collectées et utilisées comme indiqué ci-dessous, et transitent par un serveur à l'étranger.",
+  priv_s1_t: "Données collectées", priv_s1_d: "Formulaire de contact\u00a0: nom, entreprise, e-mail, téléphone (facultatif) et message. Demande d'échange (champ e-mail)\u00a0: adresse e-mail.",
+  priv_s2_t: "Finalité", priv_s2_d: "Répondre à votre demande et vous contacter à ce sujet.",
+  priv_s3_t: "Transit par un serveur à l'étranger", priv_s3_d: "Les informations saisies sont transmises à notre équipe par les serveurs du service de formulaires Formspree (États-Unis).",
+  priv_s4_t: "Consentement", priv_s4_d: "Votre consentement est nécessaire pour recevoir votre demande. Sans lui, le formulaire ne peut pas être envoyé.",
 });

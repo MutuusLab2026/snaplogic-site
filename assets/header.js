@@ -95,7 +95,7 @@ if (location.protocol === 'file:') {
   };
   // Language buttons: the short visible label, then the language's own name for screen readers (read in that
   // language, so "中" is not read as a Korean word). aria-pressed marks the current one (i18n.js keeps it in sync).
-  var langButtons = [['ko', 'KO', ' 한국어'], ['en', 'EN', ' English'], ['zh', '中', '文'], ['ja', '日', '本語']].map(function (l) {
+  var langButtons = [['ko', 'KO', ' 한국어'], ['en', 'EN', ' English'], ['zh', '中', '文'], ['ja', '日', '本語'], ['fr', 'FR', ' Français']].map(function (l) {
     return '<button type="button" class="lang-btn' + (l[0] === 'ko' ? ' active' : '') + '" data-lang="' + l[0] + '" lang="' + l[0] +
       '" aria-pressed="' + (l[0] === 'ko') + '">' + l[1] + '<span class="sr-only">' + l[2] + '</span></button>';
   }).join('');

@@ -149,7 +149,7 @@
           <div class="w-12 h-12 rounded-full border-2 flex items-center justify-center mx-auto mb-4 text-sm font-label font-bold relative z-10" style="border-color:rgba(232,113,10,0.5);background:rgba(232,113,10,0.12);color:#E8710A">03</div>
           <span class="material-symbols-outlined text-white/30 mb-3 block" style="font-size:32px">polyline</span>
           <h3 class="font-headline font-bold text-white text-lg mb-2" data-i18n="wf_step3_title">하네스 도면</h3>
-          <p class="font-body text-white/40 text-sm" data-i18n="wf_step3_desc">상세 도면과 와이어 리스트를 자동 생성합니다.</p>
+          <p class="font-body text-white/40 text-sm" data-i18n-html="wf_step3_desc">상세 도면과 와이어 리스트를 자동 생성합니다.</p>
         </div>
         <!-- Step 04 -->
         <div class="workflow-step reveal reveal-delay-4 text-center relative">
@@ -311,11 +311,11 @@
                   <table class="w-full text-xs font-label border-collapse">
                     <tr class="border-b border-outline-variant/15">
                       <td class="py-1.5 text-on-surface-variant" data-i18n="chat_ai1_from">출발</td>
-                      <td class="py-1.5 font-semibold text-on-surface">UH_BOX 핀 18</td>
+                      <td class="py-1.5 font-semibold text-on-surface" data-i18n="chat_ai1_pin">UH_BOX 핀 18</td>
                     </tr>
                     <tr>
                       <td class="py-1.5 text-on-surface-variant" data-i18n="chat_ai1_to">도착</td>
-                      <td class="py-1.5 font-semibold text-on-surface">UH_BOX 핀 88</td>
+                      <td class="py-1.5 font-semibold text-on-surface" data-i18n="ag_res3">UH_BOX 핀 88</td>
                     </tr>
                   </table>
                 </div>

@@ -16,9 +16,9 @@ function hashId(hash) {
   try { return decodeURIComponent((hash || '').slice(1)); } catch (err) { return ''; }
 }
 
-/* Saved language; storage can be blocked (private mode, strict settings), which must not stop a form send. */
+/* Saved language, or the browser's on a first visit (head.js siteLang); storage can be blocked (private mode, strict settings), which must not stop a form send. */
 function savedLang() {
-  try { return localStorage.getItem('lang') || 'ko'; } catch (err) { return 'ko'; }
+  return window.siteLang();
 }
 
 /* Value of the hidden spam-trap field (see .hp-field). Formspree discards a send whose _gotcha is filled. */
@@ -271,7 +271,7 @@ const Controller = {
     });
   },
 
-  /* Language — the saved choice, or Korean */
+  /* Language — the saved choice, or the browser's language, or Korean (head.js siteLang) */
   initLanguage() {
     var lang = savedLang();
     if (!Object.prototype.hasOwnProperty.call(i18n, lang)) lang = 'ko';   // also rejects '__proto__' and the like
