@@ -36,7 +36,7 @@ if (location.protocol === 'file:') {
   var menus = {
     product: [],   // built from productNav below (three columns)
     // resources: [['sub_screens', '제품 화면', '#gallery'], ['sub_videos', '구동 영상', '#videos']],   // off while #videos is hidden (2026-11-29): one item is no menu; restore with the videos section
-    pricing: [['pricing_title', '요금제', '#plans'], ['nav_demo', '도입 문의', '#cta']]
+    pricing: [['pricing_title', '요금제', '#plans'], ['nav_demo', '도입 문의', '#contact', null, 'contact']]
   };
   // The product page's sections, in page order: ONE list for the tab's card (below) and the floating menu on the left
   // of the page (site.js initSideNav). grp: 0 = no group, 1-3 = the Core Modules groups (design / verification and
@@ -72,8 +72,8 @@ if (location.protocol === 'file:') {
       '<div class="nav-menu-row">' + productNav.filter(function (it) { return !it.grp; }).map(function (it) { return one(it); }).join('') + '</div>' +
       '<div class="nav-menu-cols">' + cols + '</div></div></div>';
   };
-  var menuLink = function (name, item, cls, i) {
-    return '<a class="' + cls + '" href="' + pageUrl(name, item[2]) + '"' + (i == null ? '' : ' style="--i:' + i + '"') +
+  var menuLink = function (name, item, cls, i) {   // item[4]: the page to open, when it is not the menu's own page
+    return '<a class="' + cls + '" href="' + pageUrl(item[4] || name, item[2]) + '"' + (i == null ? '' : ' style="--i:' + i + '"') +
       (item[0] ? ' data-i18n="' + item[0] + '"' : ' translate="no"') + '>' + item[1] + '</a>';
   };
   var menu = function (name) {
@@ -122,14 +122,14 @@ if (location.protocol === 'file:') {
       ${tab('pricing', 'nav_pricing', 'Pricing')}
       ${tab('contact', 'nav_contact', 'Contact')}
       <!-- Phones only: the header's demo button is hidden below md, so the open menu ends with it -->
-      <a class="nav-demo-mobile md:hidden" href="${pageUrl('home', '#cta')}" id="navDemoMobile" data-i18n="nav_demo">도입 문의</a>
+      <a class="nav-demo-mobile md:hidden" href="${pageUrl('contact', '#contact')}" id="navDemoMobile" data-i18n="nav_demo">도입 문의</a>
     </div>
     <!-- Language Switcher (Desktop) -->
     <div class="hidden md:flex items-center gap-1 font-label text-xs mr-4" id="langSwitcherDesktop" role="group" aria-label="Language">
       ${langButtons}
     </div>
-    <!-- Demo request: scrolls to the form when the page has one, otherwise opens it on the home page -->
-    <a class="btn btn-primary" href="${pageUrl('home', '#cta')}" id="navDemo" data-i18n="nav_demo">도입 문의</a>
+    <!-- Demo request: opens the contact page's "Send an Inquiry" section (scrolls there when already on the contact page) -->
+    <a class="btn btn-primary" href="${pageUrl('contact', '#contact')}" id="navDemo" data-i18n="nav_demo">도입 문의</a>
   </nav>
   <!-- Language Switcher (Mobile) -->
   <div class="flex md:hidden items-center justify-center gap-1 font-label text-xs pb-2" id="langSwitcherMobile" role="group" aria-label="Language">
@@ -155,10 +155,10 @@ if (location.protocol === 'file:') {
   });
   ['navDemo', 'navDemoMobile'].forEach(function (id) {
     document.getElementById(id).addEventListener('click', function (e) {
-      var cta = document.getElementById('cta');
-      if (!cta) return;
+      var inquiry = document.getElementById('contact');
+      if (!inquiry) return;   // not on the contact page: the link opens it
       e.preventDefault();
-      cta.scrollIntoView({ behavior: 'smooth' });
+      inquiry.scrollIntoView({ behavior: 'smooth' });
     });
   });
 })();
