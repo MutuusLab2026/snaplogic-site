@@ -330,6 +330,49 @@
     color: #1765cc; /* 4.9:1 on the tint */
   }
 
+  /* Language list (768px and up, 2026-12-23): one button (globe, current language, chevron) opens a card like the
+     tabs' drop-downs. Phones keep the row of labels. */
+  #langSwitcherDesktop { position: relative; }
+  .lang-toggle {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 8px; border: 0; border-radius: 6px;
+    background: transparent; cursor: pointer; font: 600 13px/1 'Space Grotesk', sans-serif; color: #414754;
+    transition: color .2s, background-color .2s;
+  }
+  .lang-toggle:hover, .lang-open .lang-toggle { background: rgba(26, 115, 232, .08); color: #1765cc; }
+  #nav #langToggle .nav-chevron { display: block; width: 10px; height: 10px; margin: 0; fill: none; stroke: currentColor; transition: transform .2s; }
+  #nav .lang-open #langToggle .nav-chevron { transform: rotate(180deg); }
+  .lang-globe { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  #nav.engineering-nav-dark .lang-toggle { color: #d5e5ef; }
+  #nav.engineering-nav-dark :is(.lang-toggle:hover, .lang-open .lang-toggle) { background: #1a3c50; color: #7be4ee; }
+  .lang-menu {
+    position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 152px; padding: 6px;
+    display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(193, 198, 214, .45); border-radius: 8px;
+    box-shadow: 0 20px 44px -18px rgba(15, 30, 60, .35), 0 2px 6px rgba(15, 30, 60, .06);
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .16s, transform .16s, visibility 0s .16s;
+  }
+  .lang-open .lang-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .16s, transform .16s; }
+  #nav #langMenu .lang-btn {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 12px; border-radius: 5px;
+    font: 600 14px/1.35 Inter, 'Noto Sans KR', sans-serif; color: #151b2b; text-align: left; white-space: nowrap;
+  }
+  #nav #langMenu .lang-btn:hover { background: rgba(26, 115, 232, .08); }
+  #nav #langMenu .lang-btn.active { background: rgba(26, 115, 232, .1); color: #1765cc; }
+  #nav #langMenu .lang-btn::after { content: none; }
+  .lang-code { width: 20px; font: 600 12px/1 'Space Grotesk', sans-serif; color: #5f6675; }
+  .lang-btn.active .lang-code { color: inherit; }
+  @media (pointer: coarse) {
+    #nav #langMenu .lang-btn { min-height: 44px; }
+    .lang-toggle { position: relative; min-height: 40px; }
+    .lang-toggle::after { content: ''; position: absolute; inset: -2px 0; }   /* 44px to the finger; the header stays 73px */
+  }
+  @media (max-width: 345px) { #langSwitcherMobile { gap: 0; } #langSwitcherMobile .lang-btn { min-width: 42px; } }   /* seven labels on the narrowest phones */
+  @media (prefers-reduced-motion: reduce) { .lang-menu, .lang-open .lang-menu { transform: none; transition: none; } }
+
+  @media (min-width: 1024px) and (max-width: 1100px) {   /* menu by the logo, language by the demo button, as on wider screens */
+    #nav #navLinks { margin-left: 40px; }
+    #nav #langSwitcherDesktop { margin-left: auto; margin-right: 14px; }
+  }
+
   /* Nav active link indicator */
   #navLinks a.nav-active {
     color: #1a73e8;

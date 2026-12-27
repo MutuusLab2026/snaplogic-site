@@ -93,12 +93,22 @@ if (location.protocol === 'file:') {
     var chevron = menus[name] ? '<svg class="nav-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.75 5 6.75 8 3.75"/></svg>' : '';
     return '<div class="nav-item' + (menus[name] ? ' has-menu' : '') + '">' + link(pageUrl(name), key, label, name) + chevron + menu(name) + '</div>';
   };
-  // Language buttons: the short visible label, then the language's own name for screen readers (read in that
-  // language, so "中" is not read as a Korean word). aria-pressed marks the current one (i18n.js keeps it in sync).
-  var langButtons = [['ko', 'KO', ' 한국어'], ['en', 'EN', ' English'], ['zh', '中', '文'], ['ja', '日', '本語'], ['fr', 'FR', ' Français']].map(function (l) {
-    return '<button type="button" class="lang-btn' + (l[0] === 'ko' ? ' active' : '') + '" data-lang="' + l[0] + '" lang="' + l[0] +
-      '" aria-pressed="' + (l[0] === 'ko') + '">' + l[1] + '<span class="sr-only">' + l[2] + '</span></button>';
-  }).join('');
+  // Languages: [code, short label, the language's own name]. Add a language here, in head.js (siteLang) and in i18n.js.
+  // Phones: a row of short labels, each followed by the rest of the name for screen readers (read in that language, so
+  // "中" is not read as a Korean word). Wider screens: one button with the current language that opens a list
+  // (2026-12-23: seven labels in a row crowded the header). aria-pressed marks the current one (i18n.js keeps it in sync).
+  var langs = [['ko', 'KO', '한국어'], ['en', 'EN', 'English'], ['zh', '中', '中文'], ['ja', '日', '日本語'],
+    ['fr', 'FR', 'Français'], ['de', 'DE', 'Deutsch'], ['it', 'IT', 'Italiano']];
+  var langButtons = function (inner) {
+    return langs.map(function (l) {
+      return '<button type="button" class="lang-btn' + (l[0] === 'ko' ? ' active' : '') + '" data-lang="' + l[0] + '" lang="' + l[0] +
+        '" aria-pressed="' + (l[0] === 'ko') + '">' + inner(l) + '</button>';
+    }).join('');
+  };
+  var langRow = langButtons(function (l) {
+    return l[1] + '<span class="sr-only">' + (l[2].indexOf(l[1]) === 0 ? l[2].slice(l[1].length) : ' ' + l[2]) + '</span>';
+  });
+  var langList = langButtons(function (l) { return '<span class="lang-code" aria-hidden="true">' + l[1] + '</span>' + l[2]; });
   document.currentScript.insertAdjacentHTML('beforebegin', `
 <!-- Skip Link -->
 <a href="#${skip}" class="skip-link" data-i18n="skip_link">Skip to main content</a>
@@ -126,14 +136,19 @@ if (location.protocol === 'file:') {
     </div>
     <!-- Language Switcher (Desktop) -->
     <div class="hidden md:flex items-center gap-1 font-label text-xs mr-4" id="langSwitcherDesktop" role="group" aria-label="Language">
-      ${langButtons}
+      <button type="button" class="lang-toggle" id="langToggle" aria-expanded="false" aria-controls="langMenu">
+        <svg class="lang-globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c2.1 2 3.1 4.4 3.1 7.25s-1 5.25-3.1 7.25c-2.1-2-3.1-4.4-3.1-7.25s1-5.25 3.1-7.25Z"/></svg>
+        <span class="sr-only">Language: </span><span id="langCode">KO</span>
+        <svg class="nav-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.75 5 6.75 8 3.75"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu">${langList}</div>
     </div>
     <!-- Demo request: opens the contact page's "Send an Inquiry" section (scrolls there when already on the contact page) -->
     <a class="btn btn-primary" href="${pageUrl('contact', '#contact')}" id="navDemo" data-i18n="nav_demo">도입 문의</a>
   </nav>
   <!-- Language Switcher (Mobile) -->
   <div class="flex md:hidden items-center justify-center gap-1 font-label text-xs pb-2" id="langSwitcherMobile" role="group" aria-label="Language">
-    ${langButtons}
+    ${langRow}
   </div>
 </header>
 
@@ -153,6 +168,25 @@ if (location.protocol === 'file:') {
     item.querySelector('a').focus();
     item.addEventListener('focusout', function () { item.classList.remove('nav-menu-closed'); }, { once: true });
   });
+  // Language list: opens on click; closes on a choice, a click elsewhere, Escape, or when focus moves on
+  var langBox = document.getElementById('langSwitcherDesktop'), langToggle = document.getElementById('langToggle');
+  var openLangs = function (open) {
+    langToggle.setAttribute('aria-expanded', String(open));
+    langBox.classList.toggle('lang-open', open);
+  };
+  langToggle.addEventListener('click', function () { openLangs(!langBox.classList.contains('lang-open')); });
+  document.getElementById('langMenu').addEventListener('click', function (e) {
+    if (!e.target.closest('.lang-btn')) return;
+    langToggle.focus();
+    openLangs(false);
+  });
+  document.addEventListener('click', function (e) { if (!langBox.contains(e.target)) openLangs(false); });
+  langBox.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !langBox.classList.contains('lang-open')) return;
+    langToggle.focus();
+    openLangs(false);
+  });
+  langBox.addEventListener('focusout', function (e) { if (e.relatedTarget && !langBox.contains(e.relatedTarget)) openLangs(false); });
   ['navDemo', 'navDemoMobile'].forEach(function (id) {
     document.getElementById(id).addEventListener('click', function (e) {
       var inquiry = document.getElementById('contact');

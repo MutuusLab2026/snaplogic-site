@@ -1,6 +1,6 @@
-/* Web fonts: Google Fonts only for Korean, English and French, requested at once without blocking the page (Chinese and Japanese use the device fonts). */
+/* Web fonts: Google Fonts for every language but Chinese and Japanese, requested at once without blocking the page (those two use the device fonts). */
 window.loadWebFonts = function (lang) {
-  if (window.__webFontsLoaded || (lang !== 'ko' && lang !== 'en' && lang !== 'fr')) return;
+  if (window.__webFontsLoaded || ['ko', 'en', 'fr', 'de', 'it'].indexOf(lang) < 0) return;
   window.__webFontsLoaded = true;
   var pc = document.createElement('link'); pc.rel = 'preconnect'; pc.href = 'https://fonts.googleapis.com';
   var pg = document.createElement('link'); pg.rel = 'preconnect'; pg.href = 'https://fonts.gstatic.com'; pg.crossOrigin = '';
@@ -12,7 +12,7 @@ window.loadWebFonts = function (lang) {
    Search engines' crawlers get Korean, the language of the pages' own titles and descriptions (they report English).
    Used by site.js too. */
 window.siteLang = function () {
-  var has = ['ko', 'en', 'zh', 'ja', 'fr'], saved = null;
+  var has = ['ko', 'en', 'zh', 'ja', 'fr', 'de', 'it'], saved = null;
   try { saved = localStorage.getItem('lang'); } catch (_) {}
   if (has.indexOf(saved) >= 0) return saved;
   if (/bot|crawl|spider|yeti|slurp/i.test(navigator.userAgent)) return 'ko';
